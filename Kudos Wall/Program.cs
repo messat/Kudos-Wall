@@ -1,6 +1,8 @@
 using Kudos_Wall.Data;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Web;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Configuration;
 
 namespace Kudos_Wall
 {
@@ -10,9 +12,14 @@ namespace Kudos_Wall
         {
             var builder = WebApplication.CreateBuilder(args);
 
+            //Fetch the connection string from the app settings
+            var connectionString = builder.Configuration.GetConnectionString("KudosDb");
+            
             // Add services to the container.
             builder.Services.AddRazorPages();
             builder.Services.AddServerSideBlazor();
+            //Creates the db context for further injection into code
+            builder.Services.AddDbContext<AppKudosDbContext>(options => options.UseSqlServer(connectionString));
            
 
             var app = builder.Build();
