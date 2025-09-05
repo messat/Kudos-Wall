@@ -1,8 +1,8 @@
 @import url('open-iconic/font/css/open-iconic-bootstrap.min.css');
 
 :root {
-    --bs-nav-link-padding-y: 2rem;
-    --bs-nav-link-padding-x: 2rem;
+    --bs-nav-link-padding-y: 0rem;
+    --bs-nav-link-padding-x: 0rem;
 }
 
 html, body {
@@ -71,3 +71,7 @@ a, .btn-link {
     .blazor-error-boundary::after {
         content: "An error has occurred."
     }
+
+.navbar {
+    --bs-navbar-padding-y: 0 !important;
+}

@@ -1,4 +1,4 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
+﻿@* <div class="top-row ps-3 navbar navbar-dark">
     <div class="container-fluid">
         <a class="navbar-brand" href="">Kudos Wall</a>
         <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
@@ -17,9 +17,41 @@
      
         
     </nav>
-</div>
+</div> *@
 
-@code {
+<nav class="navbar navbar-expand-lg shadow-lg mt-2 mb-5 rounded mx-2" style="background-color: #9E2F84" data-bs-theme="light">
+    <div class="container-fluid">
+        <a class="navbar-brand" href="#">
+            <img src="https://pbs.twimg.com/profile_images/1265212439773282305/hffDO4_D_400x400.jpg" alt="Bootstrap" width="50" height="50">
+        </a>
+        <a class="navbar-brand brand-title fw-semibold text-center" href="/">Blacklight Software Kudos Wall</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link links-nav fw-medium" aria-current="page" href="/">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link links-nav fw-medium" href="/kudos/create">Add Kudos</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link links-nav fw-medium" href="/kudos/login">Login</a>
+                </li>
+              
+            </ul>
+            <form class="d-flex" role="search">
+                <input class="form-control me-2 wide-search" type="search" placeholder="Search by Kudos Or Name" aria-label="Search" />
+                <button class="btn btn-light" type="submit">Search</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+
+
+@* @code {
     private bool collapseNavMenu = true;
 
     private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
@@ -28,4 +60,4 @@
     {
         collapseNavMenu = !collapseNavMenu;
     }
-}
+} *@
