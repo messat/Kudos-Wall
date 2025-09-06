@@ -1,6 +1,4 @@
-﻿
-
-.kudos-card {
+﻿.kudos-card {
     width: 20rem;
     margin-bottom: 2em;
     height: 270px;
@@ -32,4 +30,12 @@
 .footer-kudos {
     padding: 5px;
     color: #9E2F84
+}
+
+.filter-option {
+    display: flex;
+    justify-content: end;
+    margin-top: -20px;
+    margin-bottom: 20px;
+    padding-right: 100px;
 }
