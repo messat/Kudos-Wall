@@ -39,3 +39,9 @@
     margin-bottom: 20px;
     padding-right: 100px;
 }
+
+.search-not-found {
+    color: #9E2F84;
+    font-weight: bolder;
+    font-size: 20px;
+}
