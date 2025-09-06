@@ -1,0 +1,35 @@
+﻿
+
+.kudos-card {
+    width: 20rem;
+    margin-bottom: 2em;
+    height: 270px;
+}
+
+
+    .kudos-card:hover {
+        box-shadow: 10px 10px 10px #9E2F84 !important;
+        transform: scale(1.1);
+        z-index: 1000;
+    }
+
+
+.header-kudos {
+    text-align: center;
+    color: azure;
+    font-family: 'Sans Serif Collection';
+    font-size: 20px;
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: inherit;
+}
+
+.body-text-kudos {
+    height: 60px;
+    padding-top: 10px;
+}
+
+.footer-kudos {
+    padding: 5px;
+    color: #9E2F84
+}

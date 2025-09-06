@@ -1,25 +1,4 @@
-﻿@* <div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">Kudos Wall</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
-    </div>
-</div>
-
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="oi oi-home" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-     
-        
-    </nav>
-</div> *@
-
-<nav class="navbar navbar-expand-lg shadow-lg mt-2 mb-5 rounded mx-2" style="background-color: #9E2F84" data-bs-theme="light">
+﻿<nav class="navbar navbar-expand-lg shadow-lg mt-2 mb-5 rounded mx-2" style="background-color: #9E2F84" data-bs-theme="light">
     <div class="container-fluid">
         <a class="navbar-brand" href="#">
             <img src="https://pbs.twimg.com/profile_images/1265212439773282305/hffDO4_D_400x400.jpg" alt="Bootstrap" width="50" height="50">
@@ -51,13 +30,4 @@
 
 
 
-@* @code {
-    private bool collapseNavMenu = true;
 
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
-
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
-} *@

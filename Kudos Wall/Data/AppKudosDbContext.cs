@@ -34,13 +34,24 @@ namespace Kudos_Wall.Data
             modelBuilder.Entity<CompanyValue>()
                 .ToTable("CompanyValue")
                 .HasData(
-                      new CompanyValue { CompanyValueId = 1, Name = "Integrity", ColourKudosTag = "0000FF" },
-                      new CompanyValue { CompanyValueId = 2, Name = "Teamwork", ColourKudosTag = "008000" },
-                      new CompanyValue { CompanyValueId = 3, Name = "Resilience", ColourKudosTag = "FF0000" }
+                      new CompanyValue { CompanyValueId = 1, Name = "Integrity", ColourKudosTag = "F09660" },
+                      new CompanyValue { CompanyValueId = 2, Name = "Teamwork", ColourKudosTag = "B2BA84" },
+                      new CompanyValue { CompanyValueId = 3, Name = "Resilience", ColourKudosTag = "1ECD90" },
+                      new CompanyValue { CompanyValueId = 4, Name = "Innovation", ColourKudosTag = "EC67A6" },
+                      new CompanyValue { CompanyValueId = 5, Name = "Accountability", ColourKudosTag = "C3AA32" },
+                      new CompanyValue { CompanyValueId = 6, Name = "Respect", ColourKudosTag = "2800E5" },
+                      new CompanyValue { CompanyValueId = 7, Name = "Customer Focus", ColourKudosTag = "A6BE27" },
+                      new CompanyValue { CompanyValueId = 8, Name = "Excellence", ColourKudosTag = "F39B6E" },
+                      new CompanyValue { CompanyValueId = 9, Name = "Collaboration", ColourKudosTag = "6475CC" },
+                      new CompanyValue { CompanyValueId = 10, Name = "Trust", ColourKudosTag = "81C3A9" }
                 );
 
             modelBuilder.Entity<Staff>()
                 .ToTable("Staff")
+                .Property(s => s.Avatar)
+                .HasDefaultValue("https://media.istockphoto.com/id/1495088043/vector/user-profile-icon-avatar-or-person-icon-profile-picture-portrait-symbol-default-portrait.jpg?s=612x612&w=0&k=20&c=dhV2p1JwmloBTOaGAtaA3AW1KSnjsdMt7-U_3EZElZ0=");
+                
+           modelBuilder.Entity<Staff>()     
                 .HasData(
                       new Staff
                       {
@@ -49,7 +60,8 @@ namespace Kudos_Wall.Data
                           Role = "Apprentice",
                           Email = "muhammad.essat@blacklightsoftware.com",
                           Username = "messat",
-                          Password = "example-password"
+                          Password = "example-password",
+                          Avatar = "https://images.g2crowd.com/uploads/vendor/image/359/13bbb369c8268754a786f3dce328f6ce.jpeg"
                       },
                         new Staff
                         {
@@ -58,7 +70,8 @@ namespace Kudos_Wall.Data
                             Role = "Manager",
                             Email = "alex.morgan@example.com",
                             Username = "alexm",
-                            Password = "example-password"
+                            Password = "example-password",
+                            Avatar = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX-s-Tbt1K1rhp6DNidZ_FTrdxyzhwSifWdg&s"
                         },
                         new Staff
                         {
@@ -67,8 +80,79 @@ namespace Kudos_Wall.Data
                             Role = "Apprentice",
                             Email = "jamie.parker@example.com",
                             Username = "jamiep",
-                            Password = "example-password"
-                        }
+                            Password = "example-password",
+                            Avatar = "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg"
+                        },
+                         new Staff
+                         {
+                             StaffId = 4,
+                             Name = "Noah Reed",
+                             Role = "Apprentice",
+                             Email = "noah.reed@example.com",
+                             Username = "noahr",
+                             Password = "example-password",
+                             Avatar = "https://images.g2crowd.com/uploads/vendor/image/359/13bbb369c8268754a786f3dce328f6ce.jpeg"
+                         },
+                          new Staff
+                          {
+                              StaffId = 5,
+                              Name = "Daniel Carter",
+                              Role = "Manager",
+                              Email = "daniel.carter@example.com",
+                              Username = "danielc",
+                              Password = "example-password",
+                              Avatar = "https://as2.ftcdn.net/jpg/00/64/96/29/1000_F_64962998_hDIyfUASfUlCAscgL54c1jwm1qjMNCmu.jpg"
+                          },
+                           new Staff
+                           {
+                               StaffId = 6,
+                               Name = "Laura Stone",
+                               Role = "Admin",
+                               Email = "laura.stone@example.com",
+                               Username = "lauras",
+                               Password = "example-password"
+                           },
+                            new Staff
+                            {
+                                StaffId = 7,
+                                Name = "Harper Ellis",
+                                Role = "Junior",
+                                Email = "harper.ellis@example.com",
+                                Username = "harpere",
+                                Password = "example-password",
+                                Avatar = "https://cdn-b.saashub.com/images/app/service_logos/200/hqur1f25chjb/large.png?1649850423"
+                            },
+                            new Staff
+                            {
+                                StaffId = 8,
+                                Name = "Adam Brooks",
+                                Role = "Software developer",
+                                Email = "adam.brooks@example.com",
+                                Username = "adamb",
+                                Password = "example-password"
+                            },
+                            new Staff
+                            {
+                                StaffId = 9,
+                                Name = "Rachel Taylor",
+                                Role = "Project manager",
+                                Email = "rachel.taylor@example.com",
+                                Username = "rachelt",
+                                Password = "example-password",
+                                Avatar = "https://upload.wikimedia.org/wikipedia/commons/0/0e/BYD_Auto_Logo.svg"
+                            },
+                            new Staff
+                            {
+                                StaffId = 10,
+                                Name = "Jordan Wells",
+                                Role = "Senior Consultant",
+                                Email = "jordan.wells@example.com",
+                                Username = "jordanw",
+                                Password = "example-password",
+                                Avatar = "https://eu-images.contentstack.com/v3/assets/blt10e444bce2d36aa8/blt93753bd0e7404496/6525e8282365a642aaec8bd1/Sales-Team.jpg"
+                            }
+
+
                         );
 
             //creates the foreign key with fluent API 
@@ -103,19 +187,109 @@ namespace Kudos_Wall.Data
                     {
                         KudosId = 1,
                         Body = "Great teamwork on the last project!",
-                        CreatedAt = new DateTime(2024, 1, 15),
-                        GiverId = 1,         // Muhammad Essat
-                        ReceiverId = 2,      // Alex Morgan
-                        CompanyIDValue = 2   // Teamwork
+                        CreatedAt = new DateTime(2025, 1, 16),
+                        GiverId = 1,
+                        ReceiverId = 2,
+                        CompanyIDValue = 2
                     },
                     new KudosSticker
                     {
                         KudosId = 2,
                         Body = "Impressive resilience during the deadline crunch.",
-                        CreatedAt = new DateTime(2024, 2, 10),
-                        GiverId = 2,         // Alex Morgan
-                        ReceiverId = 3,      // Jamie Parker
-                        CompanyIDValue = 3   // Resilience
+                        CreatedAt = new DateTime(2025, 2, 10),
+                        GiverId = 2,
+                        ReceiverId = 3,
+                        CompanyIDValue = 3
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 3,
+                        Body = "Excellent code review!",
+                        CreatedAt = new DateTime(2025, 3, 5),
+                        GiverId = 4,
+                        ReceiverId = 1,
+                        CompanyIDValue = 4
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 4,
+                        Body = "Thanks for the design help.",
+                        CreatedAt = new DateTime(2025, 3, 12),
+                        GiverId = 5,
+                        ReceiverId = 6,
+                        CompanyIDValue = 7
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 5,
+                        Body = "Great support during deployment.",
+                        CreatedAt = new DateTime(2025, 4, 1),
+                        GiverId = 7,
+                        ReceiverId = 9,
+                        CompanyIDValue = 5
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 6,
+                        Body = "Appreciate your HR guidance.",
+                        CreatedAt = new DateTime(2025, 4, 8),
+                        GiverId = 8,
+                        ReceiverId = 5,
+                        CompanyIDValue = 6
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 7,
+                        Body = "Outstanding QA work!",
+                        CreatedAt = new DateTime(2025, 4, 15),
+                        GiverId = 3,
+                        ReceiverId = 5,
+                        CompanyIDValue = 7
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 8,
+                        Body = "Great leadership in the sprint.",
+                        CreatedAt = new DateTime(2025, 4, 22),
+                        GiverId = 10,
+                        ReceiverId = 2,
+                        CompanyIDValue = 9
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 9,
+                        Body = "Thanks for the quick bug fix.",
+                        CreatedAt = new DateTime(2025, 5, 1),
+                        GiverId = 6,
+                        ReceiverId = 4,
+                        CompanyIDValue = 10
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 10,
+                        Body = "Excellent documentation.",
+                        CreatedAt = new DateTime(2025, 5, 8),
+                        GiverId = 9,
+                        ReceiverId = 8,
+                        CompanyIDValue = 4
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 11,
+                        Body = "Great product vision.",
+                        CreatedAt = new DateTime(2025, 5, 15),
+                        GiverId = 2,
+                        ReceiverId = 10,
+                        CompanyIDValue = 8
+                    },
+                    new KudosSticker
+                    {
+                        KudosId = 12,
+                        Body = "Thanks for onboarding help.",
+                        CreatedAt = new DateTime(2025, 5, 22),
+                        GiverId = 1,
+                        ReceiverId = 7,
+                        CompanyIDValue = 7
                     }
                 );
 
@@ -140,8 +314,71 @@ namespace Kudos_Wall.Data
                         new ReactionKudo
                         {
                             ReactionId = 1,
-                            KudosIdPost = 1,    
-                            StaffIdPostedOnKudos = 2,  
+                            KudosIdPost = 1,
+                            StaffIdPostedOnKudos = 2,
+                            likesCounter = 1
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 2,
+                            KudosIdPost = 2,
+                            StaffIdPostedOnKudos = 3,
+                            likesCounter = 2
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 3,
+                            KudosIdPost = 3,
+                            StaffIdPostedOnKudos = 4,
+                            likesCounter = 1
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 4,
+                            KudosIdPost = 4,
+                            StaffIdPostedOnKudos = 5,
+                            likesCounter = 3
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 5,
+                            KudosIdPost = 5,
+                            StaffIdPostedOnKudos = 6,
+                            likesCounter = 2
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 6,
+                            KudosIdPost = 6,
+                            StaffIdPostedOnKudos = 7,
+                            likesCounter = 1
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 7,
+                            KudosIdPost = 7,
+                            StaffIdPostedOnKudos = 8,
+                            likesCounter = 2
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 8,
+                            KudosIdPost = 8,
+                            StaffIdPostedOnKudos = 9,
+                            likesCounter = 1
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 9,
+                            KudosIdPost = 9,
+                            StaffIdPostedOnKudos = 10,
+                            likesCounter = 2
+                        },
+                        new ReactionKudo
+                        {
+                            ReactionId = 10,
+                            KudosIdPost = 10,
+                            StaffIdPostedOnKudos = 1,
                             likesCounter = 1
                         }
                     );

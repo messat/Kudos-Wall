@@ -2,27 +2,37 @@
 
 <PageTitle>Index</PageTitle>
 
-<h1>Hello, world!</h1>
 
+<div class="container">
 
-<h1>Hello, world!</h1>
+    <div class="row">
 
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
-<h1>Hello, world!</h1>
+@foreach (var kudos in KudosList)
+{
+    <div class="col-4">
+        
+    <div class="card text-center kudos-card shadow-lg bg-white rounded">
+        <div class="card-header header-kudos" style="background-color:#@kudos.CompanyVal.ColourKudosTag">
+            @kudos.CompanyVal.Name
+        </div>
+        <div class="card-body">
+            <h5 class="card-title"><strong style="text-decoration: underline">To</strong> @kudos.Receiver.Name 
+                <img src="@kudos.Receiver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" /></h5>
+
+            <p class="card-text body-text-kudos">@kudos.Body</p>
+            <h5 class="card-title"><strong style="text-decoration: underline">From</strong> @kudos.Giver.Name
+                <img src="@kudos.Giver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" /></h5>
+        </div>
+        <div class="card-footer footer-kudos">
+            @kudos.CreatedAt.ToString("dd MMMM yyyy")
+        </div>
+    </div>
+
+    </div>
+
+}
+
+    </div>
+
+</div>
 
