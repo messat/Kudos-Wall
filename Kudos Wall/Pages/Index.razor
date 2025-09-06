@@ -3,8 +3,17 @@
 <PageTitle>Index</PageTitle>
 
 
-<div class="container">
 
+<div class="container">
+    <div class="filter-option">
+        <select class="form-select-md" @bind="optionSelector" @bind:after="FilterOptions">
+            <option value="0" selected>Sort By</option>
+            <option value="1">Ascending</option>
+            <option value="2">Descending</option>
+            <option value="3">Top Givers</option>
+            <option value="4">Top Receivers</option>
+        </select>
+    </div>
     <div class="row">
 
 @foreach (var kudos in KudosList)
@@ -31,8 +40,9 @@
     </div>
 
 }
-
     </div>
 
 </div>
+
+
 
