@@ -1,5 +1,5 @@
 ﻿@page "/"
-
+@page "/search/{SearchTerm}"
 <PageTitle>Index</PageTitle>
 
 
@@ -15,7 +15,9 @@
         </select>
     </div>
     <div class="row">
+        @if(!@noSearchFound){
 
+        
 @foreach (var kudos in KudosList)
 {
     <div class="col-4">
@@ -40,9 +42,20 @@
     </div>
 
 }
+
+} else {
+    <p class="text-center search-not-found">No Search Result Found. Please Try Again.</p>
+}
     </div>
 
 </div>
 
+
+@code {
+    protected override async Task OnParametersSetAsync()
+    {
+        await SearchKudos();
+    }
+}
 
 
