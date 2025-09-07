@@ -1,0 +1,68 @@
+﻿.card-border {
+    border: 2px solid grey;
+}
+
+.blacklight-logo {
+    margin-top: -20px;
+}
+
+.create-title {
+    color: #9E2F84;
+    display: inline
+}
+
+.icon-award {
+    color: #9E2F84;
+    font-size: 40px;
+    display: inline;
+    margin-top: -10px;
+}
+
+#messageInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #messageInput:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+#assignedTo {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #assignedTo:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+#companyValue {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+#companyValue:focus {
+    border: 3px solid #9E2F84;
+    box-shadow: 3px 3px 3px #9E2F84;
+}
+
+
+.give-kudos-btn {
+    background-color: #9E2F84;
+    color: white
+}
+
+    .give-kudos-btn:hover {
+        box-shadow: 5px 5px 10px #C266A3;
+    }
