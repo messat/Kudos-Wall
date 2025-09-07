@@ -2,14 +2,30 @@
     width: 20rem;
     margin-bottom: 2em;
     height: 270px;
+    animation-name: KudosOnLoad;
+    animation-duration: 2s;
 }
 
-
-    .kudos-card:hover {
-        box-shadow: 10px 10px 10px #9E2F84 !important;
-        transform: scale(1.1);
-        z-index: 1000;
+@keyframes KudosOnLoad {
+    from {
+        left: 100px;
     }
+
+    to {
+        left: 0px;
+    }
+    0% {opacity: 0;}
+
+    50% {opacity: 0.5;}
+
+    100% {opacity: 1;}
+}
+
+.kudos-card:hover {
+     box-shadow: 10px 10px 10px #9E2F84 !important;
+     transform: scale(1.1);
+     z-index: 1000;
+ }
 
 
 .header-kudos {
