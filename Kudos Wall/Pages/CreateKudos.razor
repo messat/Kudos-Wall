@@ -1,0 +1,62 @@
+﻿@page "/kudos/create"
+
+<PageTitle>Create Kudos</PageTitle>
+
+<div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded" style="width: 40%; height: 700px;">
+    <img src="https://pbs.twimg.com/profile_images/1265212439773282305/hffDO4_D_400x400.jpg" class="rounded mx-auto blacklight-logo p-2" height="150" width="150" />
+    <div class="heading-create d-flex justify-content-center">
+    <p class="h3 create-title">Create Kudos</p>
+    <i class="bi bi-award icon-award"></i>
+    </div>
+    <form class="mx-4" @onsubmit="CreateNewKudos" method="post">
+
+        <div class="mb-3">
+            <label for="messageInput" class="form-label">Message</label>
+            <textarea type="text" class="form-control form-control-lg" id="messageInput" aria-describedby="userHelp" placeholder="Enter Kudos Message" style="height: 100px" @bind="@NewKudos.Body"></textarea>
+            <div id="emailHelp" class="form-text">We'll never share your username with anyone else.</div>
+        </div>
+
+
+
+        <div class="mb-3">
+            <label for="assignedTo" class="form-label">Assigned To</label>
+            <select class="form-select" id="assignedTo" aria-label="Floating label select example" @bind="NewKudos.ReceiverId">
+                <option selected="">Give Kudos To:</option>
+            @if (StaffList != null)
+             {
+                @foreach(var staff in StaffList)
+                {
+                <option value="@staff.StaffId">@staff.Name</option>
+                }
+                }
+            </select>
+
+
+            
+        </div>
+
+        <div class="mb-3">
+            <label for="companyValue" class="form-label">Company Value</label>
+            <select class="form-select" id="companyValue" aria-label="Floating label select example" @bind="NewKudos.CompanyIDValue">
+                <option selected="">Corresponding Company Value:</option>
+                @foreach (var companyVal in CompanyValueList)
+                {
+                <option value="@companyVal.CompanyValueId">@companyVal.Name</option>
+                }
+               
+            </select>
+
+
+         
+        </div>
+
+
+        <div class="text-center d-grid mt-4">
+            <button type="submit" class="btn btn-lg give-kudos-btn">Give Kudos</button>
+        </div>
+
+    </form>
+
+</div>
+
+
