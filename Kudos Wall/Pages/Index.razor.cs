@@ -108,6 +108,33 @@ namespace Kudos_Wall.Pages
 
         }
 
+        public async Task DeleteKudos(int kudosId)
+        {
+            var kudos = await Context.KudosStickers
+                    .Include(k => k.ReactionKudos)
+                    .FirstOrDefaultAsync(k => k.KudosId == kudosId);
+
+            if (kudos != null)
+            {
+
+                if (kudos.ReactionKudos != null && kudos.ReactionKudos.Any())
+                {
+                    Context.ReactionKudos.RemoveRange(kudos.ReactionKudos);
+                }
+
+
+                Context.KudosStickers.Remove(kudos);
+                await Context.SaveChangesAsync();
+
+
+                KudosList = await Context.KudosStickers
+                    .Include(s => s.Giver)
+                    .Include(r => r.Receiver)
+                    .Include(k => k.CompanyVal)
+                    .Include(c => c.ReactionKudos)
+                    .ToListAsync();
+            }
+        }
 
     }
 }

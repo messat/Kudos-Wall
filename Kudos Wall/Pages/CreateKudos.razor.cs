@@ -34,7 +34,7 @@ namespace Kudos_Wall.Pages {
             
             if(NewKudos.CompanyIDValue is not 0)
             {
-                NewKudos.GiverId = 7;
+                NewKudos.GiverId = 1;
                 Context.KudosStickers.Add(NewKudos);
                 await Context.SaveChangesAsync();
             }

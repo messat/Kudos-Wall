@@ -86,3 +86,11 @@
         box-shadow: none;
         border: none;
     }
+
+
+.trash-icon {
+    font-size: 20px;
+    display: inline;
+    vertical-align: middle;
+    margin-left: 8px;
+}
