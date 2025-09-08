@@ -1,7 +1,7 @@
 ﻿.kudos-card {
     width: 20rem;
     margin-bottom: 2em;
-    height: 270px;
+    height: 280px;
     animation-name: KudosOnLoad;
     animation-duration: 2s;
 }
@@ -61,3 +61,28 @@
     font-weight: bolder;
     font-size: 20px;
 }
+
+.icon-thumbs-up {
+    font-size: 20px;
+    display: inline;
+    margin-right: 5px;
+}
+
+    .icon-thumbs-up:focus {
+        outline: none;
+        box-shadow: none;
+        border: none;
+    }
+
+
+.bi-hand-thumbs-up-fill {
+    font-size: 20px;
+    display: inline;
+    margin-right: 5px;
+}
+
+    .bi-hand-thumbs-up-fill:focus {
+        outline: none;
+        box-shadow: none;
+        border: none;
+    }

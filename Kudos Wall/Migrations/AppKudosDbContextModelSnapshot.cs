@@ -266,6 +266,9 @@ namespace Kudos_Wall.Migrations
                     b.Property<int>("KudosIdPost")
                         .HasColumnType("int");
 
+                    b.Property<int>("LikesCounter")
+                        .HasColumnType("int");
+
                     b.Property<int>("StaffIdPostedOnKudos")
                         .HasColumnType("int");
 
@@ -282,60 +285,70 @@ namespace Kudos_Wall.Migrations
                         {
                             ReactionId = 1,
                             KudosIdPost = 1,
+                            LikesCounter = 1,
                             StaffIdPostedOnKudos = 2
                         },
                         new
                         {
                             ReactionId = 2,
                             KudosIdPost = 2,
+                            LikesCounter = 2,
                             StaffIdPostedOnKudos = 3
                         },
                         new
                         {
                             ReactionId = 3,
                             KudosIdPost = 3,
+                            LikesCounter = 1,
                             StaffIdPostedOnKudos = 4
                         },
                         new
                         {
                             ReactionId = 4,
                             KudosIdPost = 4,
+                            LikesCounter = 3,
                             StaffIdPostedOnKudos = 5
                         },
                         new
                         {
                             ReactionId = 5,
                             KudosIdPost = 5,
+                            LikesCounter = 2,
                             StaffIdPostedOnKudos = 6
                         },
                         new
                         {
                             ReactionId = 6,
                             KudosIdPost = 6,
+                            LikesCounter = 1,
                             StaffIdPostedOnKudos = 7
                         },
                         new
                         {
                             ReactionId = 7,
                             KudosIdPost = 7,
+                            LikesCounter = 2,
                             StaffIdPostedOnKudos = 8
                         },
                         new
                         {
                             ReactionId = 8,
                             KudosIdPost = 8,
+                            LikesCounter = 1,
                             StaffIdPostedOnKudos = 9
                         },
                         new
                         {
                             ReactionId = 9,
                             KudosIdPost = 9,
+                            LikesCounter = 2,
                             StaffIdPostedOnKudos = 10
                         },
                         new
                         {
                             ReactionId = 10,
                             KudosIdPost = 10,
+                            LikesCounter = 1,
                             StaffIdPostedOnKudos = 1
                         });
                 });
