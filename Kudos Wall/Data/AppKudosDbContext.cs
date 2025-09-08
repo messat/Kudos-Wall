@@ -316,70 +316,70 @@ namespace Kudos_Wall.Data
                             ReactionId = 1,
                             KudosIdPost = 1,
                             StaffIdPostedOnKudos = 2,
-                            likesCounter = 1
+                            LikesCounter = 1
                         },
                         new ReactionKudo
                         {
                             ReactionId = 2,
                             KudosIdPost = 2,
                             StaffIdPostedOnKudos = 3,
-                            likesCounter = 2
+                            LikesCounter = 2
                         },
                         new ReactionKudo
                         {
                             ReactionId = 3,
                             KudosIdPost = 3,
                             StaffIdPostedOnKudos = 4,
-                            likesCounter = 1
+                            LikesCounter = 1
                         },
                         new ReactionKudo
                         {
                             ReactionId = 4,
                             KudosIdPost = 4,
                             StaffIdPostedOnKudos = 5,
-                            likesCounter = 3
+                            LikesCounter = 3
                         },
                         new ReactionKudo
                         {
                             ReactionId = 5,
                             KudosIdPost = 5,
                             StaffIdPostedOnKudos = 6,
-                            likesCounter = 2
+                            LikesCounter = 2
                         },
                         new ReactionKudo
                         {
                             ReactionId = 6,
                             KudosIdPost = 6,
                             StaffIdPostedOnKudos = 7,
-                            likesCounter = 1
+                            LikesCounter = 1
                         },
                         new ReactionKudo
                         {
                             ReactionId = 7,
                             KudosIdPost = 7,
                             StaffIdPostedOnKudos = 8,
-                            likesCounter = 2
+                            LikesCounter = 2
                         },
                         new ReactionKudo
                         {
                             ReactionId = 8,
                             KudosIdPost = 8,
                             StaffIdPostedOnKudos = 9,
-                            likesCounter = 1
+                            LikesCounter = 1
                         },
                         new ReactionKudo
                         {
                             ReactionId = 9,
                             KudosIdPost = 9,
                             StaffIdPostedOnKudos = 10,
-                            likesCounter = 2
+                            LikesCounter = 2
                         },
                         new ReactionKudo
                         {
                             ReactionId = 10,
                             KudosIdPost = 10,
                             StaffIdPostedOnKudos = 1,
-                            likesCounter = 1
+                            LikesCounter = 1
                         }
                     );
 

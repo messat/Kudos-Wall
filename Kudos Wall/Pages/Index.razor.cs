@@ -15,9 +15,12 @@ namespace Kudos_Wall.Pages
 
         public bool noSearchFound = false;
 
+        public ReactionKudo ReactionKudosUser = null!;
+        public int currentStaffId { get; set; } = 1;
+
         protected override async Task OnInitializedAsync()
         {
-            KudosList = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).ToListAsync();
+            KudosList = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).Include(c => c.ReactionKudos).ToListAsync();
         }
         public async Task FilterOptions()
         {
@@ -69,6 +72,39 @@ namespace Kudos_Wall.Pages
             {
                 noSearchFound = false;
             }
+
+        }
+
+        public async Task LikeKudosCounter(int kudosId)
+        {
+            int currentStaffId = 1;
+
+            var alreadyLiked = await Context.ReactionKudos
+        .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == currentStaffId);
+
+            if (alreadyLiked)
+            {
+                return;
+            }
+           
+            var reaction = new ReactionKudo
+            {
+                KudosIdPost = kudosId,
+                StaffIdPostedOnKudos = currentStaffId,
+                LikesCounter = 1
+            };
+            Context.ReactionKudos.Add(reaction);
+            await Context.SaveChangesAsync();
+            
+
+            KudosList = await Context.KudosStickers
+                .Include(s => s.Giver)
+                .Include(r => r.Receiver)
+                .Include(k => k.CompanyVal)
+                .Include(c => c.ReactionKudos)
+                .ToListAsync();
+
+
 
         }
 

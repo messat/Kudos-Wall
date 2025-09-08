@@ -1,4 +1,5 @@
-﻿using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel;
+using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
 namespace Kudos_Wall.Models
@@ -19,7 +20,8 @@ namespace Kudos_Wall.Models
         [ForeignKey(nameof(StaffIdPostedOnKudos))]
         public Staff Staff { get; set; } = null!;
 
-        public int likesCounter;
+        
+        public int LikesCounter { get; set; }
 
     }
 }
