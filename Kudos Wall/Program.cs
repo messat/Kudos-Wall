@@ -1,8 +1,8 @@
 using Kudos_Wall.Data;
-using Microsoft.AspNetCore.Components;
-using Microsoft.AspNetCore.Components.Web;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.Configuration;
 
 namespace Kudos_Wall
 {
@@ -12,32 +12,59 @@ namespace Kudos_Wall
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            //Fetch the connection string from the app settings
             var connectionString = builder.Configuration.GetConnectionString("KudosDb");
-            
-            // Add services to the container.
+
             builder.Services.AddRazorPages();
             builder.Services.AddServerSideBlazor();
-            //Creates the db context for further injection into code
-            builder.Services.AddDbContext<AppKudosDbContext>(options => options.UseSqlServer(connectionString));
-           
+
+            builder.Services.AddDbContext<AppKudosDbContext>(options =>
+                options.UseSqlServer(connectionString));
+
+            // Force auth everywhere; Identity UI pages have [AllowAnonymous]
+            builder.Services.AddAuthorization(options =>
+            {
+                options.FallbackPolicy = new AuthorizationPolicyBuilder()
+                    .RequireAuthenticatedUser()
+                    .Build();
+            });
+
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(o =>
+            {
+                o.Password.RequiredLength = 12;
+                o.Password.RequireNonAlphanumeric = true;
+                o.Lockout.MaxFailedAccessAttempts = 5;
+                o.User.RequireUniqueEmail = true;
+            })
+            .AddEntityFrameworkStores<AppKudosDbContext>()
+            .AddDefaultTokenProviders()
+            .AddDefaultUI();
+
+            builder.Services.ConfigureApplicationCookie(o =>
+            {
+                o.LoginPath = "/Identity/Account/Login";
+                o.AccessDeniedPath = "/Identity/Account/AccessDenied";
+                o.ExpireTimeSpan = TimeSpan.FromHours(8);
+                o.SlidingExpiration = true;
+                o.Cookie.HttpOnly = true;
+                o.Cookie.SameSite = SameSiteMode.Lax;
+                o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
+            });
 
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {
                 app.UseExceptionHandler("/Error");
-                // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
                 app.UseHsts();
             }
 
             app.UseHttpsRedirection();
-
             app.UseStaticFiles();
-
             app.UseRouting();
+            app.UseAuthentication();
+            app.UseAuthorization();
 
+            app.MapRazorPages();      // Identity UI
             app.MapBlazorHub();
             app.MapFallbackToPage("/_Host");
 
