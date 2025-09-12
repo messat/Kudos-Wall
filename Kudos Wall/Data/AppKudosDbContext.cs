@@ -2,9 +2,6 @@
 using Kudos_Wall.Models;
 using Microsoft.EntityFrameworkCore;
 
-
-
-
 namespace Kudos_Wall.Data
 {
     public class AppKudosDbContext : IdentityDbContext<ApplicationUser>

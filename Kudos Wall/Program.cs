@@ -1,4 +1,5 @@
 using Kudos_Wall.Data;
+using Kudos_Wall.Models;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -14,11 +15,20 @@ namespace Kudos_Wall
 
             var connectionString = builder.Configuration.GetConnectionString("KudosDb");
 
-            builder.Services.AddRazorPages();
+            builder.Services.AddRazorPages(options =>
+            {
+                options.Conventions.AllowAnonymousToAreaPage("Identity", "/Account/Login");
+                options.Conventions.AllowAnonymousToAreaPage("Identity", "/Account/Register");
+                //options.Conventions.AllowAnonymousToAreaPage("Identity", "/Account/AccessDenied");
+                //options.Conventions.AllowAnonymousToAreaPage("Identity", "/Account/ForgotPassword");
+                //options.Conventions.AllowAnonymousToAreaPage("Identity", "/Account/ResetPassword");
+            });
             builder.Services.AddServerSideBlazor();
 
             builder.Services.AddDbContext<AppKudosDbContext>(options =>
                 options.UseSqlServer(connectionString));
+
+            //builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<AppKudosDbContext>();
 
             // Force auth everywhere; Identity UI pages have [AllowAnonymous]
             builder.Services.AddAuthorization(options =>

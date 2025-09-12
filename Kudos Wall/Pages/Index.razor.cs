@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Kudos_Wall.Pages
 {
-    public partial class Index
+    public partial class Index : ComponentBase
     {
         [Inject]
         public AppKudosDbContext? Context { get; set; }
