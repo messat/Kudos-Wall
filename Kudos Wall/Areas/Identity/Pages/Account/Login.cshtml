@@ -1,12 +1,44 @@
 ﻿@page
 @model LoginModel
 
-@{
-    ViewData["Title"] = "Log in";
-}
 
-<h1>@ViewData["Title"]</h1>
-<div class="row">
+
+
+
+<div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded" style="width: 40%; height: 550px;">
+    <img src="https://www.blacklightsoftware.com/media/1666/ms-partner.png?anchor=center&mode=crop&width=1000&height=650&rnd=133111659070000000" class="rounded mx-auto microsoft-partner" height="150" width="200" />
+    <p class="h3 text-center login-heading">Kudos Wall Log In</p>
+    <form class="mx-4" method="post">
+        <hr />
+
+        <div class="mb-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <label asp-for="Input.Email" class="form-label">Email</label>
+            <input asp-for="Input.Email" type="text" class="form-control form-control-lg" autocomplete="on" id="usernameInput" placeholder="Enter Your Email">
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label">Password</label>
+            <input asp-for="Input.Password" type="password" class="form-control form-control-lg" autocomplete="off" id="passwordInput" placeholder="Enter Your Password">
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <div class="checkbox mb-3">
+            <label asp-for="Input.RememberMe" class="form-label">
+                <input class="form-check-input" asp-for="Input.RememberMe" />
+                @Html.DisplayNameFor(m => m.Input.RememberMe)
+            </label>
+        </div>
+
+        <div class="text-center d-grid mt-4">
+            <button type="submit" class="btn btn-lg login-btn">Log In Kudos Wall</button>
+        </div>
+    </form>
+
+</div>
+
+@* <div class="row">
     <div class="col-md-4">
         <section>
             <form id="account" method="post">
@@ -45,7 +77,7 @@
                 </div>
             </form>
         </section>
-    </div>
+    </div> *@
     
 </div>
 
