@@ -1,9 +1,10 @@
-﻿using Kudos_Wall.Models;
+﻿using Microsoft.AspNetCore.Identity.EntityFrameworkCore;
+using Kudos_Wall.Models;
 using Microsoft.EntityFrameworkCore;
 
 namespace Kudos_Wall.Data
 {
-    public class AppKudosDbContext : DbContext
+    public class AppKudosDbContext : IdentityDbContext<ApplicationUser>
     {
         protected readonly IConfiguration Configuration;
         //This reads the connection string from the app.developmentsettings.json

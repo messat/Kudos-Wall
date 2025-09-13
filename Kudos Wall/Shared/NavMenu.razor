@@ -1,5 +1,8 @@
 ﻿@inject NavigationManager Navigation
 
+
+
+
 <nav class="navbar navbar-expand-lg shadow-lg mt-2 mb-5 rounded mx-2" style="background-color: #9E2F84" data-bs-theme="light">
     <div class="container-fluid">
         <a class="navbar-brand" href="#">
@@ -20,8 +23,14 @@
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" href="/kudos/login">Login</a>
                 </li>
-              
+                <li class="nav-item">
+                    <a class="nav-link links-nav fw-medium" href="/Identity/Account/Logout">Logout</a>
+                </li>
             </ul>
+               
+
+          
+
             <form class="d-flex" role="search" @onsubmit="(e => { OnSearch(); })">
                 <input class="form-control me-2 wide-search" type="search" placeholder="Search by Kudos Value" aria-label="Search" @bind="searchInput"/>
                 <button class="btn btn-light" type="submit">Search</button>
@@ -34,7 +43,7 @@
     private string searchInput = "";
 
     private void OnSearch()
-        {
+    {
         if (!string.IsNullOrWhiteSpace(searchInput))
         {
             Navigation.NavigateTo($"/search/{searchInput}");
