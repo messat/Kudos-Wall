@@ -48,3 +48,21 @@
         background-color: #9E2F84;
         color: white
     }
+
+.register-link {
+    margin-top: 30px;
+    text-align: center;
+}
+
+.register-link > a {
+    color: darkgrey;
+    text-decoration: none;
+}
+
+    .register-link:hover {
+        text-decoration: forestgreen underline;
+    }
+
+    .register-link > a:hover {
+        color: forestgreen
+    }

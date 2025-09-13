@@ -2,9 +2,6 @@
 @model LoginModel
 
 
-
-
-
 <div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded" style="width: 40%; height: 550px;">
     <img src="https://www.blacklightsoftware.com/media/1666/ms-partner.png?anchor=center&mode=crop&width=1000&height=650&rnd=133111659070000000" class="rounded mx-auto microsoft-partner" height="150" width="200" />
     <p class="h3 text-center login-heading">Kudos Wall Log In</p>
@@ -33,6 +30,11 @@
 
         <div class="text-center d-grid mt-4">
             <button type="submit" class="btn btn-lg login-btn">Log In Kudos Wall</button>
+        </div>
+        <div>
+            <p class="register-link">
+                <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register A New Member</a>
+        </p>
         </div>
     </form>
 
@@ -68,9 +70,11 @@
                     <p>
                         <a id="forgot-password" asp-page="./ForgotPassword">Forgot your password?</a>
                     </p>
+
                     <p>
                         <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register as a new user</a>
                     </p>
+
                     <p>
                         <a id="resend-confirmation" asp-page="./ResendEmailConfirmation">Resend email confirmation</a>
                     </p>
