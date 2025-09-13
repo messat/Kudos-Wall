@@ -30,6 +30,8 @@ namespace Kudos_Wall
 
             //builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<AppKudosDbContext>();
 
+            //builder.Services.AddDefaultIdentity<ApplicationUser>(options => options.SignIn.RequireConfirmedAccount = true).AddEntityFrameworkStores<AppKudosDbContext>();
+
             // Force auth everywhere; Identity UI pages have [AllowAnonymous]
             builder.Services.AddAuthorization(options =>
             {
