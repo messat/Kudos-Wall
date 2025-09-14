@@ -71,9 +71,24 @@
             <h5 class="card-title my-0"><strong style="text-decoration: underline">From</strong> @kudos.Giver.Name
                 <img src="@kudos.Giver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" /></h5>
         </div>
-        <div class="card-footer footer-kudos">
-            @kudos.CreatedAt.ToString("dd MMMM yyyy")
-        </div>
+        <div class="card-footer footer-kudos d-flex justify-content-center position-relative">
+    <span class="mx-auto">@kudos.CreatedAt.ToString("dd MMMM yyyy")</span>
+                            @if (isOwner)
+                            {
+                                if (HoveredPenKudosId == kudos.KudosId)
+                                {
+                                    <a href="@($"/kudos/edit/{kudos.KudosId}")">
+                                    <i class="bi bi-pen-fill pen-icon-edit position-absolute top-50 end-0 translate-middle-y me-3"
+                                       @onmouseleave="OutlinePen"></i>
+                                       </a>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-pen pen-icon-edit position-absolute top-50 end-0 translate-middle-y me-3"
+                                       @onmouseover="@(() => HoverPen(kudos.KudosId))"></i>
+                                }
+                            }
+</div>
     </div>
 
     </div>
@@ -89,9 +104,21 @@
 
 
 @code {
+    public int? HoveredPenKudosId { get; set; }
+
     protected override async Task OnParametersSetAsync()
     {
         await SearchKudos();
+    }
+
+    public void HoverPen(int kudosId)
+    {
+        HoveredPenKudosId = kudosId;
+    }
+
+    public void OutlinePen()
+    {
+        HoveredPenKudosId = null;
     }
 }
 
