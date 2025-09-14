@@ -86,9 +86,14 @@ namespace Kudos_Wall.Pages
 
         public async Task LikeKudosCounter(int kudosId)
         {
-            
+            var kudos = await Context.KudosStickers.FindAsync(kudosId);
+            if (kudos == null || kudos.GiverId == currentStaffId)
+            {
+                return;
+            }
+
             var alreadyLiked = await Context.ReactionKudos
-        .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == currentStaffId);
+                .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == currentStaffId);
 
             if (alreadyLiked)
             {

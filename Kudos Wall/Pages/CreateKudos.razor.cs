@@ -23,9 +23,13 @@ namespace Kudos_Wall.Pages {
 
         protected override async Task OnInitializedAsync()
         {
+            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var user = authState.User;
+            var currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
             if (Context is not null)
             {
-                StaffList = await Context.Users.OrderBy(n => n.Name).ToListAsync();
+                StaffList = await Context.Users.Where(u => u.Id != currentUserId).OrderBy(n => n.Name).ToListAsync();
             }
 
             CompanyValueList = await Context.CompanyValues.OrderBy(k => k.Name).ToListAsync();
