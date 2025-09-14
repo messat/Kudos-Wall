@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace Kudos_Wall.Migrations
 {
     [DbContext(typeof(AppKudosDbContext))]
-    [Migration("20250909110705_AddStaffFieldsToIdentityUser")]
-    partial class AddStaffFieldsToIdentityUser
+    [Migration("20250913223701_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -25,7 +25,7 @@ namespace Kudos_Wall.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
-            modelBuilder.Entity("ApplicationUser", b =>
+            modelBuilder.Entity("Kudos_Wall.Models.ApplicationUser", b =>
                 {
                     b.Property<string>("Id")
                         .HasColumnType("nvarchar(450)");
@@ -208,11 +208,13 @@ namespace Kudos_Wall.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("GetDate()");
 
-                    b.Property<int>("GiverId")
-                        .HasColumnType("int");
+                    b.Property<string>("GiverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
-                    b.Property<int>("ReceiverId")
-                        .HasColumnType("int");
+                    b.Property<string>("ReceiverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("KudosId");
 
@@ -223,116 +225,6 @@ namespace Kudos_Wall.Migrations
                     b.HasIndex("ReceiverId");
 
                     b.ToTable("KudosSticker", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            KudosId = 1,
-                            Body = "Great teamwork on the last project!",
-                            CompanyIDValue = 2,
-                            CreatedAt = new DateTime(2025, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 1,
-                            ReceiverId = 2
-                        },
-                        new
-                        {
-                            KudosId = 2,
-                            Body = "Impressive resilience during the deadline crunch.",
-                            CompanyIDValue = 3,
-                            CreatedAt = new DateTime(2025, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 2,
-                            ReceiverId = 3
-                        },
-                        new
-                        {
-                            KudosId = 3,
-                            Body = "Excellent code review!",
-                            CompanyIDValue = 4,
-                            CreatedAt = new DateTime(2025, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 4,
-                            ReceiverId = 1
-                        },
-                        new
-                        {
-                            KudosId = 4,
-                            Body = "Thanks for the design help.",
-                            CompanyIDValue = 7,
-                            CreatedAt = new DateTime(2025, 3, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 5,
-                            ReceiverId = 6
-                        },
-                        new
-                        {
-                            KudosId = 5,
-                            Body = "Great support during deployment.",
-                            CompanyIDValue = 5,
-                            CreatedAt = new DateTime(2025, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 7,
-                            ReceiverId = 9
-                        },
-                        new
-                        {
-                            KudosId = 6,
-                            Body = "Appreciate your HR guidance.",
-                            CompanyIDValue = 6,
-                            CreatedAt = new DateTime(2025, 4, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 8,
-                            ReceiverId = 5
-                        },
-                        new
-                        {
-                            KudosId = 7,
-                            Body = "Outstanding QA work!",
-                            CompanyIDValue = 7,
-                            CreatedAt = new DateTime(2025, 4, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 3,
-                            ReceiverId = 5
-                        },
-                        new
-                        {
-                            KudosId = 8,
-                            Body = "Great leadership in the sprint.",
-                            CompanyIDValue = 9,
-                            CreatedAt = new DateTime(2025, 4, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 10,
-                            ReceiverId = 2
-                        },
-                        new
-                        {
-                            KudosId = 9,
-                            Body = "Thanks for the quick bug fix.",
-                            CompanyIDValue = 10,
-                            CreatedAt = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 6,
-                            ReceiverId = 4
-                        },
-                        new
-                        {
-                            KudosId = 10,
-                            Body = "Excellent documentation.",
-                            CompanyIDValue = 4,
-                            CreatedAt = new DateTime(2025, 5, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 9,
-                            ReceiverId = 8
-                        },
-                        new
-                        {
-                            KudosId = 11,
-                            Body = "Great product vision.",
-                            CompanyIDValue = 8,
-                            CreatedAt = new DateTime(2025, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 2,
-                            ReceiverId = 10
-                        },
-                        new
-                        {
-                            KudosId = 12,
-                            Body = "Thanks for onboarding help.",
-                            CompanyIDValue = 7,
-                            CreatedAt = new DateTime(2025, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 1,
-                            ReceiverId = 7
-                        });
                 });
 
             modelBuilder.Entity("Kudos_Wall.Models.ReactionKudo", b =>
@@ -349,8 +241,9 @@ namespace Kudos_Wall.Migrations
                     b.Property<int>("LikesCounter")
                         .HasColumnType("int");
 
-                    b.Property<int>("StaffIdPostedOnKudos")
-                        .HasColumnType("int");
+                    b.Property<string>("StaffIdPostedOnKudos")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("ReactionId");
 
@@ -359,78 +252,6 @@ namespace Kudos_Wall.Migrations
                     b.HasIndex("StaffIdPostedOnKudos");
 
                     b.ToTable("ReactionKudo", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            ReactionId = 1,
-                            KudosIdPost = 1,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = 2
-                        },
-                        new
-                        {
-                            ReactionId = 2,
-                            KudosIdPost = 2,
-                            LikesCounter = 2,
-                            StaffIdPostedOnKudos = 3
-                        },
-                        new
-                        {
-                            ReactionId = 3,
-                            KudosIdPost = 3,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = 4
-                        },
-                        new
-                        {
-                            ReactionId = 4,
-                            KudosIdPost = 4,
-                            LikesCounter = 3,
-                            StaffIdPostedOnKudos = 5
-                        },
-                        new
-                        {
-                            ReactionId = 5,
-                            KudosIdPost = 5,
-                            LikesCounter = 2,
-                            StaffIdPostedOnKudos = 6
-                        },
-                        new
-                        {
-                            ReactionId = 6,
-                            KudosIdPost = 6,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = 7
-                        },
-                        new
-                        {
-                            ReactionId = 7,
-                            KudosIdPost = 7,
-                            LikesCounter = 2,
-                            StaffIdPostedOnKudos = 8
-                        },
-                        new
-                        {
-                            ReactionId = 8,
-                            KudosIdPost = 8,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = 9
-                        },
-                        new
-                        {
-                            ReactionId = 9,
-                            KudosIdPost = 9,
-                            LikesCounter = 2,
-                            StaffIdPostedOnKudos = 10
-                        },
-                        new
-                        {
-                            ReactionId = 10,
-                            KudosIdPost = 10,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = 1
-                        });
                 });
 
             modelBuilder.Entity("Kudos_Wall.Models.Staff", b =>
@@ -443,9 +264,7 @@ namespace Kudos_Wall.Migrations
 
                     b.Property<string>("Avatar")
                         .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("nvarchar(max)")
-                        .HasDefaultValue("https://media.istockphoto.com/id/1495088043/vector/user-profile-icon-avatar-or-person-icon-profile-picture-portrait-symbol-default-portrait.jpg?s=612x612&w=0&k=20&c=dhV2p1JwmloBTOaGAtaA3AW1KSnjsdMt7-U_3EZElZ0=");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -474,109 +293,7 @@ namespace Kudos_Wall.Migrations
 
                     b.HasKey("StaffId");
 
-                    b.ToTable("Staff", (string)null);
-
-                    b.HasData(
-                        new
-                        {
-                            StaffId = 1,
-                            Avatar = "https://images.g2crowd.com/uploads/vendor/image/359/13bbb369c8268754a786f3dce328f6ce.jpeg",
-                            Email = "muhammad.essat@blacklightsoftware.com",
-                            Name = "Muhammad Essat",
-                            Password = "example-password",
-                            Role = "Apprentice",
-                            Username = "messat"
-                        },
-                        new
-                        {
-                            StaffId = 2,
-                            Avatar = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX-s-Tbt1K1rhp6DNidZ_FTrdxyzhwSifWdg&s",
-                            Email = "alex.morgan@example.com",
-                            Name = "Alex Morgan",
-                            Password = "example-password",
-                            Role = "Manager",
-                            Username = "alexm"
-                        },
-                        new
-                        {
-                            StaffId = 3,
-                            Avatar = "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
-                            Email = "jamie.parker@example.com",
-                            Name = "Jamie Parker",
-                            Password = "example-password",
-                            Role = "Apprentice",
-                            Username = "jamiep"
-                        },
-                        new
-                        {
-                            StaffId = 4,
-                            Avatar = "https://images.g2crowd.com/uploads/vendor/image/359/13bbb369c8268754a786f3dce328f6ce.jpeg",
-                            Email = "noah.reed@example.com",
-                            Name = "Noah Reed",
-                            Password = "example-password",
-                            Role = "Apprentice",
-                            Username = "noahr"
-                        },
-                        new
-                        {
-                            StaffId = 5,
-                            Avatar = "https://as2.ftcdn.net/jpg/00/64/96/29/1000_F_64962998_hDIyfUASfUlCAscgL54c1jwm1qjMNCmu.jpg",
-                            Email = "daniel.carter@example.com",
-                            Name = "Daniel Carter",
-                            Password = "example-password",
-                            Role = "Manager",
-                            Username = "danielc"
-                        },
-                        new
-                        {
-                            StaffId = 6,
-                            Avatar = "https://media.istockphoto.com/id/1495088043/vector/user-profile-icon-avatar-or-person-icon-profile-picture-portrait-symbol-default-portrait.jpg?s=612x612&w=0&k=20&c=dhV2p1JwmloBTOaGAtaA3AW1KSnjsdMt7-U_3EZElZ0=",
-                            Email = "laura.stone@example.com",
-                            Name = "Laura Stone",
-                            Password = "example-password",
-                            Role = "Admin",
-                            Username = "lauras"
-                        },
-                        new
-                        {
-                            StaffId = 7,
-                            Avatar = "https://cdn-b.saashub.com/images/app/service_logos/200/hqur1f25chjb/large.png?1649850423",
-                            Email = "harper.ellis@example.com",
-                            Name = "Harper Ellis",
-                            Password = "example-password",
-                            Role = "Junior",
-                            Username = "harpere"
-                        },
-                        new
-                        {
-                            StaffId = 8,
-                            Avatar = "https://media.istockphoto.com/id/1495088043/vector/user-profile-icon-avatar-or-person-icon-profile-picture-portrait-symbol-default-portrait.jpg?s=612x612&w=0&k=20&c=dhV2p1JwmloBTOaGAtaA3AW1KSnjsdMt7-U_3EZElZ0=",
-                            Email = "adam.brooks@example.com",
-                            Name = "Adam Brooks",
-                            Password = "example-password",
-                            Role = "Software developer",
-                            Username = "adamb"
-                        },
-                        new
-                        {
-                            StaffId = 9,
-                            Avatar = "https://upload.wikimedia.org/wikipedia/commons/0/0e/BYD_Auto_Logo.svg",
-                            Email = "rachel.taylor@example.com",
-                            Name = "Rachel Taylor",
-                            Password = "example-password",
-                            Role = "Project manager",
-                            Username = "rachelt"
-                        },
-                        new
-                        {
-                            StaffId = 10,
-                            Avatar = "https://eu-images.contentstack.com/v3/assets/blt10e444bce2d36aa8/blt93753bd0e7404496/6525e8282365a642aaec8bd1/Sales-Team.jpg",
-                            Email = "jordan.wells@example.com",
-                            Name = "Jordan Wells",
-                            Password = "example-password",
-                            Role = "Senior Consultant",
-                            Username = "jordanw"
-                        });
+                    b.ToTable("Staffs");
                 });
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
@@ -720,13 +437,13 @@ namespace Kudos_Wall.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Kudos_Wall.Models.Staff", "Giver")
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", "Giver")
                         .WithMany("GivenKudos")
                         .HasForeignKey("GiverId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Kudos_Wall.Models.Staff", "Receiver")
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", "Receiver")
                         .WithMany("ReceivedKudos")
                         .HasForeignKey("ReceiverId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -747,7 +464,7 @@ namespace Kudos_Wall.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Kudos_Wall.Models.Staff", "Staff")
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", "Staff")
                         .WithMany("Reactions")
                         .HasForeignKey("StaffIdPostedOnKudos")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -769,7 +486,7 @@ namespace Kudos_Wall.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
                 {
-                    b.HasOne("ApplicationUser", null)
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -778,7 +495,7 @@ namespace Kudos_Wall.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
                 {
-                    b.HasOne("ApplicationUser", null)
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -793,7 +510,7 @@ namespace Kudos_Wall.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("ApplicationUser", null)
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
@@ -802,11 +519,20 @@ namespace Kudos_Wall.Migrations
 
             modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
                 {
-                    b.HasOne("ApplicationUser", null)
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", null)
                         .WithMany()
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("Kudos_Wall.Models.ApplicationUser", b =>
+                {
+                    b.Navigation("GivenKudos");
+
+                    b.Navigation("Reactions");
+
+                    b.Navigation("ReceivedKudos");
                 });
 
             modelBuilder.Entity("Kudos_Wall.Models.CompanyValue", b =>
@@ -817,15 +543,6 @@ namespace Kudos_Wall.Migrations
             modelBuilder.Entity("Kudos_Wall.Models.KudosSticker", b =>
                 {
                     b.Navigation("ReactionKudos");
-                });
-
-            modelBuilder.Entity("Kudos_Wall.Models.Staff", b =>
-                {
-                    b.Navigation("GivenKudos");
-
-                    b.Navigation("Reactions");
-
-                    b.Navigation("ReceivedKudos");
                 });
 #pragma warning restore 612, 618
         }

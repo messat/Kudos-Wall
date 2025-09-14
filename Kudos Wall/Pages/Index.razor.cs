@@ -16,7 +16,7 @@ namespace Kudos_Wall.Pages
         public bool noSearchFound = false;
 
         public ReactionKudo ReactionKudosUser = null!;
-        public int currentStaffId { get; set; } = 1;
+        public string currentStaffId { get; set; } = "e1b8a845-a897-4033-9de7-0e71b82c62ac";
 
         protected override async Task OnInitializedAsync()
         {
@@ -77,7 +77,7 @@ namespace Kudos_Wall.Pages
 
         public async Task LikeKudosCounter(int kudosId)
         {
-            int currentStaffId = 1;
+            string currentStaffId = "e1b8a845-a897-4033-9de7-0e71b82c62ac";
 
             var alreadyLiked = await Context.ReactionKudos
         .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == currentStaffId);
