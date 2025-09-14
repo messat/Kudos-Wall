@@ -1,6 +1,7 @@
 ﻿using Kudos_Wall.Data;
 using Kudos_Wall.Models;
 using Microsoft.AspNetCore.Components;
+using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
 
 namespace Kudos_Wall.Pages
@@ -9,6 +10,10 @@ namespace Kudos_Wall.Pages
     {
         [Inject]
         public AppKudosDbContext? Context { get; set; }
+
+        [Inject]
+        public AuthenticationStateProvider AuthenticationStateProvider { get; set; } = null!;
+        public string currentStaffId { get; set; } = null!;
         public List<KudosSticker> KudosList { get; set; } = new();
 
         public string optionSelector { get; set; } = "0";
@@ -16,10 +21,14 @@ namespace Kudos_Wall.Pages
         public bool noSearchFound = false;
 
         public ReactionKudo ReactionKudosUser = null!;
-        public string currentStaffId { get; set; } = "e1b8a845-a897-4033-9de7-0e71b82c62ac";
+      
 
         protected override async Task OnInitializedAsync()
         {
+            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var user = authState.User;
+            currentStaffId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
+
             KudosList = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).Include(c => c.ReactionKudos).ToListAsync();
         }
         public async Task FilterOptions()
