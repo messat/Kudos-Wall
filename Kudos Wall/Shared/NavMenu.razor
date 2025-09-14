@@ -1,4 +1,5 @@
 ﻿@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
 
 
@@ -20,12 +21,18 @@
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" href="/kudos/create">Add Kudos</a>
                 </li>
-                <li class="nav-item">
-                    <a class="nav-link links-nav fw-medium" href="/kudos/login">Login</a>
-                </li>
+                @if (currentUserId != "")
+                {
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" href="/Identity/Account/Logout">Logout</a>
+                    </li>
+                } else
+                {
+                <li class="nav-item">
+                        <a class="nav-link links-nav fw-medium" href="/Identity/Account/Login">Login</a>
                 </li>
+                }
+                
             </ul>
                
 
@@ -41,6 +48,8 @@
 
 @code {
     private string searchInput = "";
+    private string currentUserId = "";
+
 
     private void OnSearch()
     {
@@ -52,5 +61,12 @@
         {
             Navigation.NavigateTo("/");
         }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
     }
 }

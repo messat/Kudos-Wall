@@ -2,6 +2,7 @@
 using Kudos_Wall.Models;
 using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.AspNetCore.Components.Authorization;
 
 
 namespace Kudos_Wall.Pages {
@@ -11,9 +12,10 @@ namespace Kudos_Wall.Pages {
         public AppKudosDbContext? Context { get; set; }
         [Inject]
         public NavigationManager navigationManager { get; set; } = null!;
+        [Inject]
+        public AuthenticationStateProvider AuthenticationStateProvider { get; set; } = null!;
 
-
-        public List<Staff> StaffList { get; set; } = new();
+        public List<ApplicationUser> StaffList { get; set; } = new();
 
         public List<CompanyValue> CompanyValueList { get; set; } = new();
 
@@ -21,9 +23,13 @@ namespace Kudos_Wall.Pages {
 
         protected override async Task OnInitializedAsync()
         {
+            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var user = authState.User;
+            var currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
             if (Context is not null)
             {
-                StaffList = await Context.Staffs.OrderBy(n => n.Name).ToListAsync();
+                StaffList = await Context.Users.Where(u => u.Id != currentUserId).OrderBy(n => n.Name).ToListAsync();
             }
 
             CompanyValueList = await Context.CompanyValues.OrderBy(k => k.Name).ToListAsync();
@@ -32,13 +38,17 @@ namespace Kudos_Wall.Pages {
         public async Task CreateNewKudos()
         {
             
-            if(NewKudos.CompanyIDValue is not 0)
+            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var user = authState.User;
+            var currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        
+            if (NewKudos is not null && !string.IsNullOrEmpty(currentUserId) && NewKudos.CompanyIDValue != 0)
             {
-                NewKudos.GiverId = 1;
+                NewKudos.GiverId = currentUserId;
                 Context.KudosStickers.Add(NewKudos);
                 await Context.SaveChangesAsync();
-            }
                 navigationManager.NavigateTo("/");
+            }
         }
     }
 
