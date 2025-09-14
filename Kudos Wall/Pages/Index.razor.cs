@@ -48,9 +48,18 @@ namespace Kudos_Wall.Pages
             else if (optionSelector == "3")
             {
                 KudosList = allKudos.GroupBy(k => k.GiverId).OrderByDescending(g => g.Count()).SelectMany(g => g.Select(k => k)).ToList();
-            } else if (optionSelector == "4")
+            } 
+            else if (optionSelector == "4")
             {
                 KudosList = allKudos.GroupBy(k => k.ReceiverId).OrderByDescending(g => g.Count()).SelectMany(g => g).ToList();
+            }
+            else if (optionSelector == "5")
+            {
+                KudosList = allKudos.Where(k => k.GiverId == currentStaffId).ToList();
+            }
+            else if (optionSelector == "6")
+            {
+                KudosList = allKudos.Where(k => k.ReceiverId == currentStaffId).ToList();
             }
             else
             {
