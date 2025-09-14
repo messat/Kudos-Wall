@@ -21,6 +21,7 @@
 @foreach (var kudos in KudosList)
 {
    var userHasLiked = kudos.ReactionKudos.Any(r => r.StaffIdPostedOnKudos == currentStaffId);
+   bool isOwner = kudos.GiverId == currentStaffId;
 
     <div class="col-4">
         
@@ -33,7 +34,8 @@
                 <img src="@kudos.Receiver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" /></h5>
 
             <p class="card-text body-text-kudos mb-1">@kudos.Body</p>
-                            @if (!userHasLiked)
+
+                            @if (!userHasLiked && !isOwner)
                             {
                             <form @onsubmit="() => LikeKudosCounter(kudos.KudosId)">
                                 <button type="submit" class="btn btn-link p-0 m-0 icon-thumbs-up">
@@ -43,10 +45,20 @@
                                 </form>
                             } else
                             {
+                                if (isOwner)
+                                {
+                                        <button class="btn btn-link p-0 m-0 icon-thumbs-up">
+                                            <i class="bi bi-hand-thumbs-up" style="color: #9E2F84;"></i>
+                                        </button>
+                                        <span class="my-0">@kudos.ReactionKudos.Sum(r => r.LikesCounter)</span>                          
+                                } else
+                                {
                                 <i class="bi bi-hand-thumbs-up-fill" style="color: #9E2F84;"></i>
                                     <span class="my-0">@kudos.ReactionKudos.Sum(r => r.LikesCounter)</span>
-                                
+                                   
+                                } 
                             }
+
                             @if(kudos.GiverId == currentStaffId)
                             {
                                 <form @onsubmit="() => DeleteKudos(kudos.KudosId)" style="display: inline">

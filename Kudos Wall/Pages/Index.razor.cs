@@ -86,8 +86,7 @@ namespace Kudos_Wall.Pages
 
         public async Task LikeKudosCounter(int kudosId)
         {
-            string currentStaffId = "e1b8a845-a897-4033-9de7-0e71b82c62ac";
-
+            
             var alreadyLiked = await Context.ReactionKudos
         .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == currentStaffId);
 
