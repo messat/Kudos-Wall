@@ -31,8 +31,6 @@ namespace Kudos_Wall.Models
         [ForeignKey(nameof(CompanyIDValue))]
         public CompanyValue CompanyVal { get; set; } = null!;
 
-
-
         public ICollection<ReactionKudo> ReactionKudos { get; set; } = null!;
 
 
