@@ -69,25 +69,28 @@ namespace Kudos_Wall.Pages
 
         [Parameter]
         public string? SearchTerm { get; set; }
-
         public async Task SearchKudos()
         {
-            var searchQuery = Context.KudosStickers
-                .AsQueryable();
 
-            if (!string.IsNullOrWhiteSpace(SearchTerm))
+            if (string.IsNullOrWhiteSpace(SearchTerm))
             {
-                searchQuery = searchQuery.Where(k => k.Body.Contains(SearchTerm));
-            } 
-            KudosList = await searchQuery.ToListAsync();
-            if(KudosList.Count == 0)
-            {
-                noSearchFound = true;
-            } else
-            {
+                // Show all kudos if search is empty
+                KudosList = await Context.KudosStickers.ToListAsync();
                 noSearchFound = false;
+                return;
             }
 
+            if (!System.Text.RegularExpressions.Regex.IsMatch(SearchTerm, @"^[A-Za-z0-9]+$"))
+            {
+                KudosList = new List<KudosSticker>();
+                noSearchFound = true;
+                return;
+            }
+
+            KudosList = await Context.KudosStickers.Where(k => k.Body.Contains(SearchTerm)).ToListAsync();
+
+            noSearchFound = KudosList.Count == 0;
+         
         }
 
         public async Task LikeKudosCounter(int kudosId)

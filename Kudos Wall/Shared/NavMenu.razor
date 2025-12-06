@@ -40,7 +40,9 @@
             @if(isLoggedIn)
             {
             <form class="d-flex" role="search" @onsubmit="(e => { OnSearch(); })">
-                <input class="form-control me-2 wide-search" type="search" placeholder="Search by Kudos Value" aria-label="Search" @bind="searchInput"/>
+                <input class="form-control me-2 wide-search" type="search" placeholder="Search by Kudos Value" aria-label="Search" @bind="searchInput"
+                maxlength="30"
+                />
                 <button class="btn btn-light" type="submit">Search</button>
             </form>  
             }
@@ -91,5 +93,18 @@
     public void Dispose()
     {
         AuthenticationStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+    }
+
+    public void ValidateInput(ChangeEventArgs e)
+    {
+        var input = e.Value?.ToString() ?? "";
+        var filtered = new string(input.Where(c => char.IsLetterOrDigit(c)).ToArray());
+        if (filtered.Length > 30)
+        {
+            filtered = filtered.Substring(0, 30);
+        }
+        searchInput = filtered;
+
+
     }
 }
