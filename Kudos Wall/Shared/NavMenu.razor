@@ -21,7 +21,7 @@
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" href="/kudos/create">Add Kudos</a>
                 </li>
-                @if (currentUserId != "")
+                @if (isLoggedIn)
                 {
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" href="/Identity/Account/Logout">Logout</a>
@@ -37,18 +37,21 @@
                
 
           
-
+            @if(isLoggedIn)
+            {
             <form class="d-flex" role="search" @onsubmit="(e => { OnSearch(); })">
                 <input class="form-control me-2 wide-search" type="search" placeholder="Search by Kudos Value" aria-label="Search" @bind="searchInput"/>
                 <button class="btn btn-light" type="submit">Search</button>
-            </form>
+            </form>  
+            }
         </div>
     </div>
 </nav>
 
 @code {
     private string searchInput = "";
-    private string currentUserId = "";
+    private bool isLoggedIn = false;
+    private Task<AuthenticationState> _authStateTask;
 
 
     private void OnSearch()
@@ -65,8 +68,31 @@
 
     protected override async Task OnInitializedAsync()
     {
+        AuthenticationStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
+        await SetLoginState();
+        // var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        // var user = authState.User;
+        // currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+    }
+
+    private async Task SetLoginState()
+    {
         var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
         var user = authState.User;
-        currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+        isLoggedIn = user.Identity?.IsAuthenticated ?? false;
+        StateHasChanged();
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+    {
+        InvokeAsync(async () =>
+        {
+            await SetLoginState();
+        });
+    }
+
+    public void Dispose()
+    {
+        AuthenticationStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
     }
 }
