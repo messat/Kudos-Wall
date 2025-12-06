@@ -73,14 +73,11 @@ namespace Kudos_Wall.Pages
         public async Task SearchKudos()
         {
             var searchQuery = Context.KudosStickers
-                .Include(s => s.Giver)
-                .Include(r => r.Receiver)
-                .Include(k => k.CompanyVal)
                 .AsQueryable();
 
             if (!string.IsNullOrWhiteSpace(SearchTerm))
             {
-                searchQuery = searchQuery.Where(k => k.CompanyVal.Name.Contains(SearchTerm));
+                searchQuery = searchQuery.Where(k => k.Body.Contains(SearchTerm));
             } 
             KudosList = await searchQuery.ToListAsync();
             if(KudosList.Count == 0)
