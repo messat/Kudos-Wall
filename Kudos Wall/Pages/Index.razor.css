@@ -1,9 +1,11 @@
 ﻿.kudos-card {
-    width: 20rem;
     margin-bottom: 2em;
     height: 280px;
     animation-name: KudosOnLoad;
     animation-duration: 2s;
+    max-width: 350px;
+    margin-left: auto;
+    margin-right: auto;
 }
 
 @keyframes KudosOnLoad {
