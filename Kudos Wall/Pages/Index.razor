@@ -25,9 +25,9 @@
    var userHasLiked = kudos.ReactionKudos.Any(r => r.StaffIdPostedOnKudos == currentStaffId);
    bool isOwner = kudos.GiverId == currentStaffId;
 
-    <div class="col-4">
+    <div class="col-12 col-md-4 d-flex justify-content-center">
         
-    <div class="card text-center kudos-card shadow-lg bg-white rounded">
+    <div class="card text-center kudos-card shadow-lg bg-white rounded mx-auto w-100">
         <div class="card-header header-kudos" style="background-color:#@kudos.CompanyVal.ColourKudosTag">
             @kudos.CompanyVal.Name
         </div>

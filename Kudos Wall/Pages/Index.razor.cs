@@ -69,28 +69,38 @@ namespace Kudos_Wall.Pages
 
         [Parameter]
         public string? SearchTerm { get; set; }
-
         public async Task SearchKudos()
         {
-            var searchQuery = Context.KudosStickers
-                .Include(s => s.Giver)
-                .Include(r => r.Receiver)
-                .Include(k => k.CompanyVal)
-                .AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(SearchTerm))
+            if (string.IsNullOrWhiteSpace(SearchTerm))
             {
-                searchQuery = searchQuery.Where(k => k.CompanyVal.Name.Contains(SearchTerm));
-            } 
-            KudosList = await searchQuery.ToListAsync();
-            if(KudosList.Count == 0)
-            {
-                noSearchFound = true;
-            } else
-            {
+                KudosList = await Context.KudosStickers.ToListAsync();
                 noSearchFound = false;
+                return;
             }
 
+            // Only allow search if input is letters, numbers, and spaces
+            if (!System.Text.RegularExpressions.Regex.IsMatch(SearchTerm, @"^[A-Za-z0-9 ]+$"))
+            {
+                KudosList = new List<KudosSticker>();
+                noSearchFound = true;
+                return;
+            }
+
+            // Split search term into words
+            var words = SearchTerm.Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+            var query = Context.KudosStickers.AsQueryable();
+
+            // Require all words to be present in the Body (case-insensitive)
+            foreach (var word in words)
+            {
+                var temp = word; // Prevent modified closure issue
+                query = query.Where(k => k.Body.Contains(temp));
+            }
+
+            KudosList = await query.ToListAsync();
+            noSearchFound = KudosList.Count == 0;
+         
         }
 
         public async Task LikeKudosCounter(int kudosId)
@@ -126,8 +136,6 @@ namespace Kudos_Wall.Pages
                 .Include(c => c.ReactionKudos)
                 .ToListAsync();
 
-
-
         }
 
         public async Task DeleteKudos(int kudosId)
@@ -144,10 +152,8 @@ namespace Kudos_Wall.Pages
                     Context.ReactionKudos.RemoveRange(kudos.ReactionKudos);
                 }
 
-
                 Context.KudosStickers.Remove(kudos);
                 await Context.SaveChangesAsync();
-
 
                 KudosList = await Context.KudosStickers
                     .Include(s => s.Giver)
