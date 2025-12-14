@@ -9,9 +9,10 @@
 
 
             <div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded col-12 col-sm-12 col-md-9 col-lg-7 col-xl-6 col-xxl-5">
-        <img src="https://www.blacklightsoftware.com/media/2021/blacklight-software-map.png?anchor=center&mode=crop&width=1000&height=650&rnd=132502705270000000" class="img-fluid rounded mx-auto microsoft-partner" style="margin-top: 10px;" />
 
-        <p class="h3 text-center login-heading">Log Out Kudos Wall</p>
+        <div id="blacklightGoogleMap" style="height: 350px; width: 100%; border-radius: 12px;"></div>
+
+        <p class="h3 text-center login-heading mt-3">Log Out Kudos Wall</p>
 
     
     @{
@@ -35,3 +36,17 @@
 
     </div>
 </header>
+
+
+@section Scripts {
+    <script src="https://maps.googleapis.com/maps/api/js?key=GOOGLE_MAPS_API_KEY_REMOVED&libraries=places" defer></script>
+
+    <script src="~/js/mapInterop.js"></script>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            window.kudosMap.markUp("blacklightGoogleMap",  53.707722533575677, -1.5191144460820556, 16)
+        })
+    </script>
+
+}
