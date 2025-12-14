@@ -3,6 +3,7 @@ using Kudos_Wall.Models;
 using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.JSInterop;
 
 
 namespace Kudos_Wall.Pages {
@@ -14,6 +15,9 @@ namespace Kudos_Wall.Pages {
         public NavigationManager navigationManager { get; set; } = null!;
         [Inject]
         public AuthenticationStateProvider AuthenticationStateProvider { get; set; } = null!;
+
+        [Inject]
+        public IJSRuntime JS { get; set; } = null!; 
 
         public List<ApplicationUser> StaffList { get; set; } = new();
 
@@ -47,9 +51,13 @@ namespace Kudos_Wall.Pages {
                 NewKudos.GiverId = currentUserId;
                 Context.KudosStickers.Add(NewKudos);
                 await Context.SaveChangesAsync();
+
+                await JS.InvokeVoidAsync("kudosConfettiCelebrate");
+                await Task.Delay(700);
+
                 navigationManager.NavigateTo("/");
             }
         }
     }
 
-    }
+}
