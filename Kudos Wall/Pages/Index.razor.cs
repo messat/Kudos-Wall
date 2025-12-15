@@ -3,6 +3,7 @@ using Kudos_Wall.Models;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.JSInterop;
 
 namespace Kudos_Wall.Pages
 {
@@ -13,6 +14,9 @@ namespace Kudos_Wall.Pages
 
         [Inject]
         public AuthenticationStateProvider AuthenticationStateProvider { get; set; } = null!;
+
+        [Inject]
+        public IJSRuntime JS { get; set; } = null!;
         public string currentStaffId { get; set; } = null!;
         public List<KudosSticker> KudosList { get; set; } = new();
 
@@ -21,6 +25,8 @@ namespace Kudos_Wall.Pages
         public bool noSearchFound = false;
 
         public ReactionKudo ReactionKudosUser = null!;
+
+        private int? _pendingDeleteKudosId;
       
 
         protected override async Task OnInitializedAsync()
@@ -162,6 +168,25 @@ namespace Kudos_Wall.Pages
                     .Include(c => c.ReactionKudos)
                     .ToListAsync();
             }
+        }
+
+
+        public async Task OpenDeleteModal(int kudosId)
+        {
+            _pendingDeleteKudosId = kudosId;
+            await JS.InvokeVoidAsync("bootstrapModal.show", "deleteKudosModal");
+        }
+
+        public async Task ConfirmDeleteKudos()
+        {
+            if(_pendingDeleteKudosId == null)
+            {
+                return;
+            }
+            await DeleteKudos(_pendingDeleteKudosId.Value); 
+
+            await JS.InvokeVoidAsync("bootstrapModal.hide", "deleteKudosModal");
+            _pendingDeleteKudosId = null;
         }
 
     }
