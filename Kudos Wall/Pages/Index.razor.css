@@ -18,9 +18,9 @@
     }
     0% {opacity: 0;}
 
-    50% {opacity: 0.5;}
+    50% {opacity: 0.4;}
 
-    100% {opacity: 1;}
+    100% {opacity: 0.9;}
 }
 
 .kudos-card:hover {
@@ -100,3 +100,35 @@
 .pen-icon-edit:hover {
     color: #9E2F84;
 }
+
+.avatar-custom {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: contain; 
+    object-position: center; 
+}
+
+.heading-title {
+    color: #9E2F84;
+}
+
+.cursor {
+    display: inline-block;
+    margin-left: 2px;
+    animation: blink 1s steps(1) 4, 
+    hidecursor 0s linear 3s forwards;
+}
+
+@keyframes blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+@keyframes hidecursor {
+    to {
+        opacity: 0;
+    }
+}
+

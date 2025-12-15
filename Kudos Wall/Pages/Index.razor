@@ -3,6 +3,21 @@
 <PageTitle>Index</PageTitle>
 
 
+<h2 class="fw-semibold text-center mb-4 heading-title">
+    @typedTitle<span class="cursor">|</span>
+</h2>
+
+
+
+@if (!string.IsNullOrWhiteSpace(currentUserName))
+{
+    <div class="d-flex justify-content-center align-items-center mb-4 gap-1">
+        <img src="@currentUserAvatar" class="avatar avatar-36 bg-light rounded-circle text-white avatar-custom"  />
+        <span class="fw-semibold text-muted">Logged in as: @currentUserName</span>
+    </div>
+}
+
+
 
 <div class="container">
     <div class="filter-option">
@@ -127,6 +142,9 @@
 @code {
     public int? HoveredPenKudosId { get; set; }
 
+    private string CurrentUserName = "";
+    private string CurrentUserAvatar = "";
+
     protected override async Task OnParametersSetAsync()
     {
         await SearchKudos();
@@ -141,6 +159,8 @@
     {
         HoveredPenKudosId = null;
     }
+
+    
 }
 
 

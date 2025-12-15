@@ -17,6 +17,9 @@ namespace Kudos_Wall.Pages
 
         [Inject]
         public IJSRuntime JS { get; set; } = null!;
+
+        public string currentUserName { get; set; } = "";
+        public string currentUserAvatar { get; set; } = "";
         public string currentStaffId { get; set; } = null!;
         public List<KudosSticker> KudosList { get; set; } = new();
 
@@ -27,6 +30,10 @@ namespace Kudos_Wall.Pages
         public ReactionKudo ReactionKudosUser = null!;
 
         private int? _pendingDeleteKudosId;
+        private readonly string fullTitle = "Welcome to the Kudos Wall";
+        private string typedTitle = "";
+        private CancellationTokenSource? _cancelToken;
+
       
 
         protected override async Task OnInitializedAsync()
@@ -35,8 +42,45 @@ namespace Kudos_Wall.Pages
             var user = authState.User;
             currentStaffId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
 
+            if (!string.IsNullOrWhiteSpace(currentStaffId))
+            {
+                var userSignedIn = await Context.Users.Where(u => u.Id == currentStaffId).Select(k => new { k.Name, k.Avatar }).FirstOrDefaultAsync();
+                currentUserName = userSignedIn?.Name ?? user.Identity?.Name ?? "";
+                currentUserAvatar = userSignedIn?.Avatar ?? "";
+            }
+
             KudosList = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).Include(c => c.ReactionKudos).ToListAsync();
+
+            _cancelToken = new CancellationTokenSource();
+            await TypedTitle(_cancelToken.Token);
         }
+
+        private async Task TypedTitle(CancellationToken token)
+        {
+            typedTitle = "";
+
+            foreach(var chr in fullTitle)
+            {
+                if (token.IsCancellationRequested)
+                {
+                    return;
+                }
+
+                typedTitle += chr;
+
+                //make blazer re-render
+                await InvokeAsync(StateHasChanged);
+
+                await Task.Delay(60, token);
+            }
+        }
+
+        public void Dispose()
+        {
+            _cancelToken?.Cancel();
+            _cancelToken?.Dispose();
+        }
+
         public async Task FilterOptions()
         {
             noSearchFound = false;   
