@@ -1,6 +1,7 @@
 ﻿@page "/"
 @page "/search/{SearchTerm}"
 <PageTitle>Index</PageTitle>
+@using Microsoft.AspNetCore.Components.Forms
 
 
 <h2 class="fw-semibold text-center mb-4 heading-title">
@@ -31,6 +32,61 @@
             <option value="6">Kudos Given To Me</option>
         </select>
     </div>
+
+
+    <div class="row g-2 align-items-end mb-3 justify-content-around">
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+    <label class="form-label">Who From:</label>
+        <select class="form-select" @bind="SelectedFromUserId" @bind:after="ApplyFiltersAsync">
+
+        <option value="">Any</option>
+            @foreach(var staff in UserOptions)
+            {
+            <option value="@staff.Id">@staff.Name</option>
+            }
+</select>
+</div>
+
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+        <label class="form-label">Who To:</label>
+        <select class="form-select" @bind="SelectedToUserId" @bind:after="ApplyFiltersAsync">
+
+            <option value="">Any</option>
+            @foreach (var staff in UserOptions)
+            {
+                <option value="@staff.Id">@staff.Name</option>
+            }
+        </select>
+    </div>
+
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+            <label class="form-label">Company Values:</label>
+            <select class="form-select" @bind="SelectCompanyValueId" @bind:after="ApplyFiltersAsync">
+
+                <option value="">Company Value...</option>
+                @foreach (var compVal in CompanyValueOptions)
+                {
+                    <option value="@compVal.CompanyValueId">@compVal.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+            <label class="form-label">Date From:</label>
+
+            <input type="date" class="form-control" @bind="DateFrom" @bind:after="ApplyFiltersAsync" />
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+            <label class="form-label">Date To:</label>
+
+            <input type="date" class="form-control" @bind="DateTo" @bind:after="ApplyFiltersAsync" />
+        </div>
+
+    </div>
+
+
+
     <div class="row">
         @if(!@noSearchFound){
 
