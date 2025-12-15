@@ -39,7 +39,17 @@ namespace Kudos_Wall.Pages
         private string typedTitle = "";
         private CancellationTokenSource? _cancelToken;
 
-      
+        public sealed record UserOption(string Id, string Name);
+
+        public List<UserOption> UserOptions {  get; set; } = new();
+        public string? SelectedFromUserId { get; set; } = "";
+        public string? SelectedToUserId { get; set; } = null!;
+
+        public List<CompanyValue> CompanyValueOptions { get; set; } = new();
+        public int? SelectCompanyValueId { get; set; } = null!;
+        public DateTime? DateFrom { get; set; }
+        public DateTime? DateTo { get; set; }
+
 
         protected override async Task OnInitializedAsync()
         {
@@ -56,7 +66,14 @@ namespace Kudos_Wall.Pages
                 currentUserAvatar = userSignedIn?.Avatar ?? "";
             }
 
-            KudosList = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).Include(c => c.ReactionKudos).ToListAsync();
+            //Get all Blacklight Users from ASPNET users table
+            UserOptions = await Context.Users.OrderBy(s => s.Name ?? s.UserName).Select(u => new UserOption(u.Id, u.Name)).ToListAsync();
+
+            //Gets all company values from companyval entity
+            CompanyValueOptions = await Context.CompanyValues.OrderBy(cv => cv.Name).ToListAsync();
+            await ApplyFiltersAsync();
+            
+            KudosList = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).Include(c => c.ReactionKudos).OrderByDescending(k => k.CreatedAt).ToListAsync();
 
             _cancelToken = new CancellationTokenSource();
             await TypedTitle(_cancelToken.Token);
@@ -88,10 +105,52 @@ namespace Kudos_Wall.Pages
             _cancelToken?.Dispose();
         }
 
+        //This is the query that applies the filtered query search. 
+        public async Task ApplyFiltersAsync()
+        {
+            var filterQuery = Context.KudosStickers
+                    .Include(k => k.Giver)
+                    .Include(k => k.Receiver)
+                    .Include(k => k.CompanyVal)
+                    .Include(k => k.ReactionKudos)
+                    .AsQueryable();
+
+            if (!string.IsNullOrWhiteSpace(SelectedFromUserId))
+            {
+                filterQuery = filterQuery.Where(k => k.GiverId == SelectedFromUserId);
+            }
+
+            if (!string.IsNullOrWhiteSpace(SelectedToUserId))
+            {
+                filterQuery = filterQuery.Where(k => k.ReceiverId == SelectedToUserId);
+            }
+
+            if (SelectCompanyValueId.HasValue)
+            {
+                filterQuery = filterQuery.Where(k => k.CompanyIDValue == SelectCompanyValueId);
+            }
+
+            if (DateFrom.HasValue)
+            {
+                filterQuery = filterQuery.Where(k => k.CreatedAt >= DateFrom.Value.Date);
+            }
+
+            if (DateTo.HasValue)
+            {
+                var endExclusive = DateTo.Value.Date.AddDays(1);
+                filterQuery = filterQuery.Where(k => k.CreatedAt < endExclusive);
+            }
+
+            KudosList = await filterQuery.OrderByDescending(k => k.CreatedAt).ToListAsync();
+
+        }
+
+
+
         public async Task FilterOptions()
         {
             noSearchFound = false;   
-            var allKudos = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).ToListAsync();
+            var allKudos = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).OrderByDescending(k => k.CreatedAt).ToListAsync();
 
             if (optionSelector == "1")
             {
@@ -130,7 +189,7 @@ namespace Kudos_Wall.Pages
         {
             if (string.IsNullOrWhiteSpace(SearchTerm))
             {
-                KudosList = await Context.KudosStickers.ToListAsync();
+                KudosList = await Context.KudosStickers.OrderByDescending(k => k.CreatedAt).ToListAsync();
                 noSearchFound = false;
                 return;
             }
