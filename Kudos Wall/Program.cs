@@ -1,5 +1,7 @@
 using Kudos_Wall.Data;
 using Kudos_Wall.Models;
+using Kudos_Wall.Services;
+using Kudos_Wall.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.AspNetCore.Identity;
@@ -61,6 +63,8 @@ namespace Kudos_Wall
                 o.Cookie.SameSite = SameSiteMode.Lax;
                 o.Cookie.SecurePolicy = CookieSecurePolicy.Always;
             });
+
+            builder.Services.AddScoped<IAuthService, AuthService>();
 
             var app = builder.Build();
 
