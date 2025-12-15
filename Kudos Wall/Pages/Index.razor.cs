@@ -1,5 +1,7 @@
 ﻿using Kudos_Wall.Data;
 using Kudos_Wall.Models;
+using Kudos_Wall.Services.Interfaces;
+using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.EntityFrameworkCore;
@@ -14,6 +16,9 @@ namespace Kudos_Wall.Pages
 
         [Inject]
         public AuthenticationStateProvider AuthenticationStateProvider { get; set; } = null!;
+
+        //[Inject]
+        //public IAuthService AuthService { get; set; } = null!;
 
         [Inject]
         public IJSRuntime JS { get; set; } = null!;
@@ -38,7 +43,9 @@ namespace Kudos_Wall.Pages
 
         protected override async Task OnInitializedAsync()
         {
-            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            //AuthService.GetLoggedInUser();
+
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
             var user = authState.User;
             currentStaffId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
 
