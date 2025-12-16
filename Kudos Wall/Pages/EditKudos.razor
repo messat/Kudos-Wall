@@ -1,4 +1,5 @@
 ﻿@page "/kudos/edit/{KudosId:int}"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
 
 <PageTitle>Edit Kudos</PageTitle>
 
@@ -17,21 +18,32 @@
     </div>
 
     <form class="mx-4" @onsubmit="EditKudosCardSubmit" method="post">
+
         @if(!HasLoaded)
     {
         <div class="text-center my-5">
             <div class="spinner-border" role="status"></div>
             <span class="ms-2">Loading...</span>
-        </div>
-    } else
-    {
+                    </div>
+        }
+        
+        else if (AccessDenied)
+         {
+             <div class="alert alert-danger" role="alert">
+                 Access Denied. You can only the edit kudos you created.
+             </div>
+                    
+        }
+
+        else
+        {
         <div class="mb-3">
             <label for="messageInput" class="form-label mx-lg-1">Message</label>
             <textarea type="text" class="form-control form-control-lg" id="messageInput" aria-describedby="userHelp" 
             placeholder="Enter Kudos Message" style="height: 100px" @bind="@EditKudosCard.Body" maxlength="150" @ref="_messageInput"></textarea>
         </div>
         
-    }
+ 
 
 
 
@@ -70,8 +82,8 @@
 
          <div class="text-center d-grid mt-4">
             <button type="submit" class="btn btn-lg edit-kudos-btn">Edit Kudos</button>
-        </div> 
-
+        </div>
+       }
      </form> 
 
 </div>
@@ -86,7 +98,7 @@
 
     protected override async Task OnAfterRenderAsync(bool firstRender)
     {
-        if(firstRender && HasLoaded)
+        if (firstRender && HasLoaded && !AccessDenied)
         {
             await _messageInput.FocusAsync();
         }
