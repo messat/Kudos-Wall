@@ -35,10 +35,10 @@
     </div>
 
 
-    <div class="row g-2 align-items-end mb-3 justify-content-around">
-        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-    <label class="form-label" for="whoFrom">Who From:</label>
-        <select class="form-select" id="whoFrom" @bind="SelectedFromUserId" @bind:after="ApplyFiltersAsync">
+    <div class="row g-2 align-items-end mb-3 justify-content-between">
+        <div class="col-6 col-sm-6 col-md-3 col-lg-2">
+    <label class="form-label mb-1" for="whoFrom">Who From:</label>
+        <select class="form-select filter-select" id="whoFrom" @bind="SelectedFromUserId" @bind:after="ApplyFiltersAsync">
 
         <option value="">Any</option>
             @foreach(var staff in UserOptions)
@@ -48,9 +48,9 @@
 </select>
 </div>
 
-        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-        <label class="form-label" for="whoTo">Who To:</label>
-        <select class="form-select" id="whoTo" @bind="SelectedToUserId" @bind:after="ApplyFiltersAsync">
+        <div class="col-6 col-sm-6 col-md-3 col-lg-2">
+        <label class="form-label mb-1" for="whoTo">Who To:</label>
+        <select class="form-select filter-select" id="whoTo" @bind="SelectedToUserId" @bind:after="ApplyFiltersAsync">
 
             <option value="">Any</option>
             @foreach (var staff in UserOptions)
@@ -60,9 +60,9 @@
         </select>
     </div>
 
-        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-            <label class="form-label" for="companyValue">Company Values:</label>
-            <select class="form-select" id="companyValue" @bind="SelectCompanyValueId" @bind:after="ApplyFiltersAsync">
+        <div class="col-6 col-sm-6 col-md-3 col-lg-2">
+            <label class="form-label mb-1" for="companyValue">Company Values:</label>
+            <select class="form-select filter-select" id="companyValue" @bind="SelectCompanyValueId" @bind:after="ApplyFiltersAsync">
 
                 <option value="">Company Value...</option>
                 @foreach (var compVal in CompanyValueOptions)
@@ -72,16 +72,16 @@
             </select>
         </div>
 
-        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-            <label class="form-label" for="dateFrom">Date From:</label>
+        <div class="col-6 col-sm-6 col-md-3 col-lg-2">
+            <label class="form-label mb-1" for="dateFrom">Date From:</label>
 
-            <input type="date" class="form-control" id="dateFrom" @bind="DateFrom" @bind:after="ApplyFiltersAsync" />
+            <input type="date" class="form-control filter-select" id="dateFrom" @bind="DateFrom" @bind:after="ApplyFiltersAsync" />
         </div>
 
         <div class="col-12 col-sm-6 col-md-3 col-lg-2">
-            <label class="form-label" for="dateTo">Date To:</label>
+            <label class="form-label mb-1" for="dateTo">Date To:</label>
 
-            <input type="date" class="form-control" id="dateTo" @bind="DateTo" @bind:after="ApplyFiltersAsync" />
+            <input type="date" class="form-control filter-select" id="dateTo" @bind="DateTo" @bind:after="ApplyFiltersAsync" />
         </div>
 
     </div>
