@@ -10,9 +10,9 @@
 
             <div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded col-12 col-sm-12 col-md-9 col-lg-7 col-xl-6 col-xxl-5">
 
-        <div id="blacklightGoogleMap" style="height: 350px; width: 100%; border-radius: 12px;"></div>
+        <div id="blacklightGoogleMap" style="height: 350px; width: 100%; border-radius: 12px;" aria-hidden="true"></div>
 
-        <p class="h3 text-center login-heading mt-3">Log Out Kudos Wall</p>
+        <h1 id="logout-title" class="h3 text-center login-heading mt-3" tabindex="1">Log Out Kudos Wall</h1>
 
     
     @{
@@ -45,7 +45,10 @@
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            window.kudosMap.markUp("blacklightGoogleMap",  53.707722533575677, -1.5191144460820556, 16)
+           document.getElementById("logout-title")?.focus();
+           window.kudosMap.markUp("blacklightGoogleMap",  53.707722533575677, -1.5191144460820556, 16)
+
+           
         })
     </script>
 

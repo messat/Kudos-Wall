@@ -1,24 +1,22 @@
 ﻿@page
 @model RegisterModel
 
-
-
 <div class="container">
     <div class="row">
 
-        <div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded col-12 col-sm-12 col-md-10 col-lg-7 col-xl-6 col-xxl-5">
-    <img src="https://media.licdn.com/dms/image/v2/C561BAQG5wFYAVGANdg/company-background_10000/company-background_10000/0/1584111935380/blacklight_software_cover?e=2147483647&v=beta&t=TF0EDS8klIxNAZGu5G4gtkCQbnSS3MFZmUtGbphpNdg" class="img-fluid rounded mx-auto microsoft-partner my-2" height="120" width="400" />
-            <p class="h3 text-center register-heading">Register At Blacklight Kudos</p>
-        <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="mx-4">
-            <hr />
+        <div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded col-12 col-sm-12 col-md-10 col-lg-7 col-xl-6 col-xxl-5" id="register-form" tabindex="-1">
+    <img src="https://media.licdn.com/dms/image/v2/C561BAQG5wFYAVGANdg/company-background_10000/company-background_10000/0/1584111935380/blacklight_software_cover?e=2147483647&v=beta&t=TF0EDS8klIxNAZGu5G4gtkCQbnSS3MFZmUtGbphpNdg" class="img-fluid rounded mx-auto microsoft-partner my-2" height="120" width="400" alt="Microsoft Gold Partner logo with CPU chip" />
+            <h1 class="h3 text-center register-heading">Register At Blacklight Kudos</h1>
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="mx-4">
+                <hr />
 
-            <div class="mb-3">
+                <div class="mb-3">
 
             
             <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
 
             <div class="form-floating mb-3">
-                <input asp-for="Input.Name" class="form-control" autocomplete="on" aria-required="true" placeholder="Muhammad Essat" id="fullNameInput" />
+                <input asp-for="Input.Name" class="form-control" autocomplete="name" aria-required="true" placeholder="Muhammad Essat" id="fullNameInput" autofocus />
                 <label asp-for="Input.Name">Full Name</label>
                 <span asp-validation-for="Input.Name" class="text-danger"></span>
             </div>
@@ -45,7 +43,7 @@
                 <span asp-validation-for="Input.Password" class="text-danger"></span>
             </div>
             <div class="form-floating mb-3">
-                <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="off" aria-required="true" placeholder="password" id="passwordInput" />
+                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="off" aria-required="true" placeholder="password" id="confirmPasswordInput" />
                 <label asp-for="Input.ConfirmPassword">Confirm Password</label>
                 <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
             </div>
