@@ -250,6 +250,7 @@ namespace Kudos_Wall.Pages
                 .Include(r => r.Receiver)
                 .Include(k => k.CompanyVal)
                 .Include(c => c.ReactionKudos)
+                .OrderByDescending(k => k.CreatedAt)
                 .ToListAsync();
 
         }
@@ -276,6 +277,7 @@ namespace Kudos_Wall.Pages
                     .Include(r => r.Receiver)
                     .Include(k => k.CompanyVal)
                     .Include(c => c.ReactionKudos)
+                    .OrderByDescending(k => k.CreatedAt)
                     .ToListAsync();
             }
         }

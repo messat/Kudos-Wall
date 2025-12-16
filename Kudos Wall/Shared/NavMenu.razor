@@ -7,7 +7,7 @@
 <nav class="navbar navbar-expand-lg shadow-lg mt-2 mb-5 rounded mx-2" style="background-color: #9E2F84" data-bs-theme="light">
     <div class="container-fluid">
         <a class="navbar-brand" href="/">
-            <img src="https://pbs.twimg.com/profile_images/1265212439773282305/hffDO4_D_400x400.jpg" alt="Bootstrap" width="50" height="50">
+            <img src="https://pbs.twimg.com/profile_images/1265212439773282305/hffDO4_D_400x400.jpg" alt="Blacklight Software Logo" width="50" height="50">
         </a>
         <a class="navbar-brand brand-title fw-semibold text-center" href="/">Blacklight Software Kudos Wall</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -18,11 +18,11 @@
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" aria-current="page" href="/">Home</a>
                 </li>
+                @if (isLoggedIn)
+                {
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" href="/kudos/create">Add Kudos</a>
                 </li>
-                @if (isLoggedIn)
-                {
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" href="/Identity/Account/Logout">Logout</a>
                     </li>
