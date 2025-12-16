@@ -132,3 +132,8 @@
     }
 }
 
+@media (width < 981px){
+    .filter-option {padding-right: 0; justify-content: center; margin-top: 1rem;}
+    .filter-select { font-size: 0.9rem; padding: 0.375rem 0.75rem}
+
+}
