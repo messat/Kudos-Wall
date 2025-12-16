@@ -19,20 +19,29 @@ namespace Kudos_Wall.Pages
         public List<ApplicationUser> StaffList { get; set; } = new();
         public List<CompanyValue> CompanyValueList { get; set; } = new();
         public KudosSticker? EditKudosCard { get; set; } = new();
+        public bool AccessDenied { get; set; }
 
         public bool HasLoaded { get; set; }
 
         [Parameter]
         public int KudosId { get; set; }
 
-        protected override async Task OnInitializedAsync()
+        protected override async Task OnParametersSetAsync()
         {
             var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
             var user = authState.User;
             var currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
             HasLoaded = false;
+            AccessDenied = false;
 
-            EditKudosCard = await Context.KudosStickers.Include(k => k.Giver).Include(k => k.Receiver).Include(k => k.CompanyVal).FirstOrDefaultAsync(k => k.KudosId == KudosId);
+            EditKudosCard = await Context.KudosStickers.Include(k => k.Giver).Include(k => k.Receiver).Include(k => k.CompanyVal).FirstOrDefaultAsync(k => k.KudosId == KudosId && k.GiverId == currentUserId);
+
+            if(EditKudosCard == null)
+            {
+                AccessDenied = true;
+                HasLoaded = true;
+                return;
+            }
             StaffList = await Context.Users.Where(n => n.Id != currentUserId).OrderBy(n => n.Name).ToListAsync();
             CompanyValueList = await Context.CompanyValues.OrderBy(n => n.Name).ToListAsync();
             HasLoaded = true;
@@ -40,13 +49,19 @@ namespace Kudos_Wall.Pages
 
         public async Task EditKudosCardSubmit()
         {
+            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+            var user = authState.User;
+            var currentUserId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value;
+
             if (EditKudosCard == null)
             {
+                AccessDenied = true;
                 return;
             }
 
-            var kudos = await Context.KudosStickers.FindAsync(EditKudosCard.KudosId);
-            if (kudos == null) {  
+            var kudos = await Context.KudosStickers.FirstOrDefaultAsync(k => k.KudosId == KudosId && k.GiverId == currentUserId);
+            if (kudos == null) {
+                AccessDenied = true;
                 return; 
             }
 
