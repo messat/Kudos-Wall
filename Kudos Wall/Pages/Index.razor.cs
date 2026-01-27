@@ -1,5 +1,6 @@
 ﻿using Kudos_Wall.Data;
 using Kudos_Wall.Models;
+using Kudos_Wall.Repositories.Interfaces;
 using Kudos_Wall.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
@@ -16,6 +17,8 @@ namespace Kudos_Wall.Pages
 
         [Inject]
         public IAuthService AuthService { get; set; } = null!;
+        [Inject]
+        public IUserRepository UserRepo { get; set; } = null!;
 
         [Inject]
         public IJSRuntime JS { get; set; } = null!;
@@ -55,13 +58,14 @@ namespace Kudos_Wall.Pages
 
             if (!string.IsNullOrWhiteSpace(CurrentStaffId))
             {
-                var userSignedIn = await Context.Users.Where(u => u.Id == CurrentStaffId).Select(k => new { k.Name, k.Avatar }).FirstOrDefaultAsync();
-                currentUserName = userSignedIn?.Name ?? user.Identity?.Name ?? "";
-                currentUserAvatar = userSignedIn?.Avatar ?? "";
+                var (name, avatar) = await UserRepo.GetNameAndAvatarUserSignedIn(CurrentStaffId);
+                currentUserName = name ?? user.Identity?.Name ?? "";
+                currentUserAvatar = avatar ?? "";
             }
 
             //Get all Blacklight Users from ASPNET users table
-            UserOptions = await Context.Users.OrderBy(s => s.Name ?? s.UserName).Select(u => new UserOption(u.Id, u.Name)).ToListAsync();
+            var userOptions = await UserRepo.GetAllUserOptions();
+            UserOptions = userOptions.Select(o => new UserOption(o.Id, o.Name)).ToList();
 
             //Gets all company values from companyval entity
             CompanyValueOptions = await Context.CompanyValues.OrderBy(cv => cv.Name).ToListAsync();
