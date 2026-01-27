@@ -21,10 +21,15 @@ namespace Kudos_Wall.Services
             return user;
             //throw new NotImplementedException();
         }
-
         public string GetStaffGUID(ClaimsPrincipal user)
         {
             return user.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "";
+        }
+
+        public async Task<string> GetCurrentUserId()
+        {
+            var user = await GetCurrentUser();
+            return GetStaffGUID(user);
         }
     }
 }

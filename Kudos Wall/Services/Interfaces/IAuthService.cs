@@ -7,5 +7,7 @@ namespace Kudos_Wall.Services.Interfaces
         //public string GetLoggedInUser();
         Task<ClaimsPrincipal> GetCurrentUser();
         string GetStaffGUID(ClaimsPrincipal user);
+        Task<string> GetCurrentUserId();
+
     }
 }
