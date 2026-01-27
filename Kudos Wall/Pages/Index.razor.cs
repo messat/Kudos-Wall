@@ -19,6 +19,8 @@ namespace Kudos_Wall.Pages
         public IAuthService AuthService { get; set; } = null!;
         [Inject]
         public IUserRepository UserRepo { get; set; } = null!;
+        [Inject]
+        public ICompanyValueRepository CompanyValueRepo { get; set; } = null!;
 
         [Inject]
         public IJSRuntime JS { get; set; } = null!;
@@ -63,12 +65,10 @@ namespace Kudos_Wall.Pages
                 currentUserAvatar = avatar ?? "";
             }
 
-            //Get all Blacklight Users from ASPNET users table
             var userOptions = await UserRepo.GetAllUserOptions();
             UserOptions = userOptions.Select(o => new UserOption(o.Id, o.Name)).ToList();
 
-            //Gets all company values from companyval entity
-            CompanyValueOptions = await Context.CompanyValues.OrderBy(cv => cv.Name).ToListAsync();
+            CompanyValueOptions = await CompanyValueRepo.GetAllCompanyValues();
             await ApplyFiltersAsync();
             
             KudosList = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).Include(c => c.ReactionKudos).OrderByDescending(k => k.CreatedAt).ToListAsync();

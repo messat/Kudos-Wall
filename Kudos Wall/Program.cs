@@ -40,6 +40,7 @@ namespace Kudos_Wall
             builder.Services.AddScoped<IAuthService, AuthService>();
             builder.Services.AddScoped<IKudosRepository, KudosRepository>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<ICompanyValueRepository, CompanyValueRepository>();
 
             builder.Services.AddAuthorization(options =>
             {
