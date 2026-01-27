@@ -1,7 +1,11 @@
-﻿namespace Kudos_Wall.Services.Interfaces
+﻿using System.Security.Claims;
+
+namespace Kudos_Wall.Services.Interfaces
 {
     public interface IAuthService
     {
-        public void GetLoggedInUser();
+        //public string GetLoggedInUser();
+        Task<ClaimsPrincipal> GetCurrentUser();
+        string GetStaffGUID(ClaimsPrincipal user);
     }
 }

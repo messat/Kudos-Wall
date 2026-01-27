@@ -94,8 +94,8 @@
         
 @foreach (var kudos in KudosList)
 {
-   var userHasLiked = kudos.ReactionKudos.Any(r => r.StaffIdPostedOnKudos == currentStaffId);
-   bool isOwner = kudos.GiverId == currentStaffId;
+                var userHasLiked = kudos.ReactionKudos.Any(r => r.StaffIdPostedOnKudos == CurrentStaffId);
+                bool isOwner = kudos.GiverId == CurrentStaffId;
 
                 <div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex justify-content-center" @key="kudos.KudosId">
         
@@ -147,7 +147,7 @@
                                 } 
                             }
 
-                            @if(kudos.GiverId == currentStaffId)
+                            @if(kudos.GiverId == CurrentStaffId)
                             {
                                 <button type="button"
                                         class="btn btn-link p-0"
@@ -223,9 +223,6 @@
 
 @code {
     public int? HoveredPenKudosId { get; set; }
-
-    private string CurrentUserName = "";
-    private string CurrentUserAvatar = "";
 
     protected override async Task OnParametersSetAsync()
     {
