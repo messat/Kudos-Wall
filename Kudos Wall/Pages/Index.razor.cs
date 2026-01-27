@@ -15,17 +15,14 @@ namespace Kudos_Wall.Pages
         public AppKudosDbContext? Context { get; set; }
 
         [Inject]
-        public AuthenticationStateProvider AuthenticationStateProvider { get; set; } = null!;
-
-        //[Inject]
-        //public IAuthService AuthService { get; set; } = null!;
+        public IAuthService AuthService { get; set; } = null!;
 
         [Inject]
         public IJSRuntime JS { get; set; } = null!;
 
         public string currentUserName { get; set; } = "";
         public string currentUserAvatar { get; set; } = "";
-        public string currentStaffId { get; set; } = null!;
+        public string CurrentStaffId { get; set; } = null!;
         public List<KudosSticker> KudosList { get; set; } = new();
 
         public string optionSelector { get; set; } = "0";
@@ -53,15 +50,12 @@ namespace Kudos_Wall.Pages
 
         protected override async Task OnInitializedAsync()
         {
-            //AuthService.GetLoggedInUser();
+            var user = await AuthService.GetCurrentUser();
+            CurrentStaffId = AuthService.GetStaffGUID(user);
 
-        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-            var user = authState.User;
-            currentStaffId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
-
-            if (!string.IsNullOrWhiteSpace(currentStaffId))
+            if (!string.IsNullOrWhiteSpace(CurrentStaffId))
             {
-                var userSignedIn = await Context.Users.Where(u => u.Id == currentStaffId).Select(k => new { k.Name, k.Avatar }).FirstOrDefaultAsync();
+                var userSignedIn = await Context.Users.Where(u => u.Id == CurrentStaffId).Select(k => new { k.Name, k.Avatar }).FirstOrDefaultAsync();
                 currentUserName = userSignedIn?.Name ?? user.Identity?.Name ?? "";
                 currentUserAvatar = userSignedIn?.Avatar ?? "";
             }
@@ -171,11 +165,11 @@ namespace Kudos_Wall.Pages
             }
             else if (optionSelector == "5")
             {
-                KudosList = allKudos.Where(k => k.GiverId == currentStaffId).ToList();
+                KudosList = allKudos.Where(k => k.GiverId == CurrentStaffId).ToList();
             }
             else if (optionSelector == "6")
             {
-                KudosList = allKudos.Where(k => k.ReceiverId == currentStaffId).ToList();
+                KudosList = allKudos.Where(k => k.ReceiverId == CurrentStaffId).ToList();
             }
             else
             {
@@ -222,13 +216,13 @@ namespace Kudos_Wall.Pages
         public async Task LikeKudosCounter(int kudosId)
         {
             var kudos = await Context.KudosStickers.FindAsync(kudosId);
-            if (kudos == null || kudos.GiverId == currentStaffId)
+            if (kudos == null || kudos.GiverId == CurrentStaffId)
             {
                 return;
             }
 
             var alreadyLiked = await Context.ReactionKudos
-                .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == currentStaffId);
+                .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == CurrentStaffId);
 
             if (alreadyLiked)
             {
@@ -238,7 +232,7 @@ namespace Kudos_Wall.Pages
             var reaction = new ReactionKudo
             {
                 KudosIdPost = kudosId,
-                StaffIdPostedOnKudos = currentStaffId,
+                StaffIdPostedOnKudos = CurrentStaffId,
                 LikesCounter = 1
             };
             Context.ReactionKudos.Add(reaction);

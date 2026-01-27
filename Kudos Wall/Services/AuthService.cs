@@ -1,24 +1,35 @@
 ﻿using Kudos_Wall.Services.Interfaces;
 using Microsoft.AspNetCore.Components;
 using Microsoft.AspNetCore.Components.Authorization;
+using System.Security.Claims;
 
 namespace Kudos_Wall.Services
 {
     public class AuthService : IAuthService
     {
-        public AuthenticationStateProvider AuthenticationStateProvider { get; set; } = null!;
 
-        public AuthService(AuthenticationStateProvider authStateProvider)
+        public AuthenticationStateProvider _authenticationProvider { get; set; }
+
+        public AuthService(AuthenticationStateProvider authenticationStateProvider)
         {
-            AuthenticationStateProvider = authStateProvider;
+            _authenticationProvider = authenticationStateProvider;
         }
-        public async void GetLoggedInUser()
+        public async Task<ClaimsPrincipal> GetCurrentUser()
         {
-            var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
-
+            var authState = await _authenticationProvider.GetAuthenticationStateAsync();
             var user = authState.User;
-            var currentStaffId = user.FindFirst(System.Security.Claims.ClaimTypes.NameIdentifier)?.Value ?? "";
-            throw new NotImplementedException();
+            return user;
+            //throw new NotImplementedException();
+        }
+        public string GetStaffGUID(ClaimsPrincipal user)
+        {
+            return user.FindFirst(ClaimTypes.NameIdentifier)?.Value ?? "";
+        }
+
+        public async Task<string> GetCurrentUserId()
+        {
+            var user = await GetCurrentUser();
+            return GetStaffGUID(user);
         }
     }
 }
