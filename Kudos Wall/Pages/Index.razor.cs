@@ -148,65 +148,23 @@ namespace Kudos_Wall.Pages
 
         public async Task LikeKudosCounter(int kudosId)
         {
-            var kudos = await Context.KudosStickers.FindAsync(kudosId);
-            if (kudos == null || kudos.GiverId == CurrentStaffId)
+            bool likedKudos = await KudosRepo.AddLikeToKudos(kudosId, CurrentStaffId);
+            if (!likedKudos)
             {
                 return;
             }
 
-            var alreadyLiked = await Context.ReactionKudos
-                .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == CurrentStaffId);
-
-            if (alreadyLiked)
-            {
-                return;
-            }
-           
-            var reaction = new ReactionKudo
-            {
-                KudosIdPost = kudosId,
-                StaffIdPostedOnKudos = CurrentStaffId,
-                LikesCounter = 1
-            };
-            Context.ReactionKudos.Add(reaction);
-            await Context.SaveChangesAsync();
-            
-
-            KudosList = await Context.KudosStickers
-                .Include(s => s.Giver)
-                .Include(r => r.Receiver)
-                .Include(k => k.CompanyVal)
-                .Include(c => c.ReactionKudos)
-                .OrderByDescending(k => k.CreatedAt)
-                .ToListAsync();
-
+            KudosList = await KudosRepo.GetAllKudosStickers();
         }
 
         public async Task DeleteKudos(int kudosId)
         {
-            var kudos = await Context.KudosStickers
-                    .Include(k => k.ReactionKudos)
-                    .FirstOrDefaultAsync(k => k.KudosId == kudosId);
-
-            if (kudos != null)
+            var deleted = await KudosRepo.DeleteSingleKudos(kudosId);
+            if (!deleted)
             {
-
-                if (kudos.ReactionKudos != null && kudos.ReactionKudos.Any())
-                {
-                    Context.ReactionKudos.RemoveRange(kudos.ReactionKudos);
-                }
-
-                Context.KudosStickers.Remove(kudos);
-                await Context.SaveChangesAsync();
-
-                KudosList = await Context.KudosStickers
-                    .Include(s => s.Giver)
-                    .Include(r => r.Receiver)
-                    .Include(k => k.CompanyVal)
-                    .Include(c => c.ReactionKudos)
-                    .OrderByDescending(k => k.CreatedAt)
-                    .ToListAsync();
+                return;
             }
+            KudosList = await KudosRepo.GetAllKudosStickers();
         }
 
 
