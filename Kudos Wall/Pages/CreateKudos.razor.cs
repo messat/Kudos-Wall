@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Components.Authorization;
 using Microsoft.JSInterop;
 using Kudos_Wall.Services.Interfaces;
+using Kudos_Wall.Repositories.Interfaces;
 
 
 namespace Kudos_Wall.Pages {
@@ -13,10 +14,19 @@ namespace Kudos_Wall.Pages {
         [Inject]
         public AppKudosDbContext? Context { get; set; }
         [Inject]
-        public NavigationManager navigationManager { get; set; } = null!;
+        public NavigationManager NavigationManager { get; set; } = null!;
 
         [Inject]
         public IAuthService AuthService { get; set; } = null!;
+
+        [Inject]
+        public IUserRepository UserRepo { get; set; } = null!;
+
+        [Inject]
+        public ICompanyValueRepository CompanyRepo { get; set; } = null!;
+
+        [Inject]
+        public IKudosRepository KudosRepo { get; set; } = null!;
 
         [Inject]
         public IJSRuntime JS { get; set; } = null!; 
@@ -32,12 +42,8 @@ namespace Kudos_Wall.Pages {
         {
             await CheckUserLoggedIn();
 
-            if (Context is not null)
-            {
-                StaffList = await Context.Users.Where(u => u.Id != CurrentUserId).OrderBy(n => n.Name).ToListAsync();
-            }
-
-            CompanyValueList = await Context.CompanyValues.OrderBy(k => k.Name).ToListAsync();
+            StaffList = await UserRepo.GetAllStaffListExcludingUser(CurrentUserId);
+            CompanyValueList = await CompanyRepo.GetAllCompanyValues();
         }
 
         public async Task CreateNewKudos()
@@ -46,14 +52,12 @@ namespace Kudos_Wall.Pages {
         
             if (NewKudos is not null && !string.IsNullOrEmpty(CurrentUserId) && NewKudos.CompanyIDValue != 0)
             {
-                NewKudos.GiverId = CurrentUserId;
-                Context.KudosStickers.Add(NewKudos);
-                await Context.SaveChangesAsync();
+                await KudosRepo.CreateKudosSticker(NewKudos, CurrentUserId);
 
                 await JS.InvokeVoidAsync("kudosConfettiCelebrate");
                 await Task.Delay(700);
 
-                navigationManager.NavigateTo("/");
+                NavigationManager.NavigateTo("/");
             }
         }
 

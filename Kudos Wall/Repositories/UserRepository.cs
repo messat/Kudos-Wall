@@ -1,4 +1,5 @@
 ﻿using Kudos_Wall.Data;
+using Kudos_Wall.Models;
 using Kudos_Wall.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using static Kudos_Wall.Pages.Index;
@@ -22,6 +23,11 @@ namespace Kudos_Wall.Repositories
         public async Task<List<(string Id, string Name)>> GetAllUserOptions()
         {
             return await _context.Users.OrderBy(s => s.Name ?? s.UserName).Select(u => new ValueTuple<string, string>(u.Id, u.Name)).ToListAsync();
+        }
+
+        public async Task<List<ApplicationUser>> GetAllStaffListExcludingUser(string currentUserId)
+        {
+            return await _context.Users.Where(u => u.Id != currentUserId).OrderBy(n => n.Name).ToListAsync();
         }
     }
 }

@@ -166,5 +166,15 @@ namespace Kudos_Wall.Repositories
             await _context.SaveChangesAsync();
             return true;
         }
+
+        public async Task<int> CreateKudosSticker(KudosSticker kudos, string giverId)
+        {
+            kudos.GiverId = giverId;
+            _context.KudosStickers.Add(kudos);
+            await _context.SaveChangesAsync();
+            return kudos.KudosId;
+        }
+
+
     }
     }
