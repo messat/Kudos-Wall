@@ -1,5 +1,6 @@
 ﻿using Kudos_Wall.Data;
 using Kudos_Wall.Models;
+using Kudos_Wall.Repositories.Interfaces;
 using Kudos_Wall.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication;
 using Microsoft.AspNetCore.Components;
@@ -12,10 +13,14 @@ namespace Kudos_Wall.Pages
     public partial class Index : ComponentBase
     {
         [Inject]
-        public AppKudosDbContext? Context { get; set; }
+        public IAuthService AuthService { get; set; } = null!;
+        [Inject]
+        public IUserRepository UserRepo { get; set; } = null!;
+        [Inject]
+        public ICompanyValueRepository CompanyValueRepo { get; set; } = null!;
 
         [Inject]
-        public IAuthService AuthService { get; set; } = null!;
+        public IKudosRepository KudosRepo { get; set; } = null!;
 
         [Inject]
         public IJSRuntime JS { get; set; } = null!;
@@ -39,7 +44,7 @@ namespace Kudos_Wall.Pages
         public sealed record UserOption(string Id, string Name);
 
         public List<UserOption> UserOptions {  get; set; } = new();
-        public string? SelectedFromUserId { get; set; } = "";
+        public string? SelectedFromUserId { get; set; } = null!;
         public string? SelectedToUserId { get; set; } = null!;
 
         public List<CompanyValue> CompanyValueOptions { get; set; } = new();
@@ -55,19 +60,18 @@ namespace Kudos_Wall.Pages
 
             if (!string.IsNullOrWhiteSpace(CurrentStaffId))
             {
-                var userSignedIn = await Context.Users.Where(u => u.Id == CurrentStaffId).Select(k => new { k.Name, k.Avatar }).FirstOrDefaultAsync();
-                currentUserName = userSignedIn?.Name ?? user.Identity?.Name ?? "";
-                currentUserAvatar = userSignedIn?.Avatar ?? "";
+                var (name, avatar) = await UserRepo.GetNameAndAvatarUserSignedIn(CurrentStaffId);
+                currentUserName = name ?? user.Identity?.Name ?? "";
+                currentUserAvatar = avatar ?? "";
             }
 
-            //Get all Blacklight Users from ASPNET users table
-            UserOptions = await Context.Users.OrderBy(s => s.Name ?? s.UserName).Select(u => new UserOption(u.Id, u.Name)).ToListAsync();
+            var userOptions = await UserRepo.GetAllUserOptions();
+            UserOptions = userOptions.Select(o => new UserOption(o.Id, o.Name)).ToList();
 
-            //Gets all company values from companyval entity
-            CompanyValueOptions = await Context.CompanyValues.OrderBy(cv => cv.Name).ToListAsync();
-            await ApplyFiltersAsync();
-            
-            KudosList = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).Include(c => c.ReactionKudos).OrderByDescending(k => k.CreatedAt).ToListAsync();
+            CompanyValueOptions = await CompanyValueRepo.GetAllCompanyValues();
+            //await ApplyFiltersAsync();
+
+            KudosList = await KudosRepo.GetAllKudosStickers();
 
             _cancelToken = new CancellationTokenSource();
             await TypedTitle(_cancelToken.Token);
@@ -102,79 +106,18 @@ namespace Kudos_Wall.Pages
         //This is the query that applies the filtered query search. 
         public async Task ApplyFiltersAsync()
         {
-            var filterQuery = Context.KudosStickers
-                    .Include(k => k.Giver)
-                    .Include(k => k.Receiver)
-                    .Include(k => k.CompanyVal)
-                    .Include(k => k.ReactionKudos)
-                    .AsQueryable();
-
-            if (!string.IsNullOrWhiteSpace(SelectedFromUserId))
-            {
-                filterQuery = filterQuery.Where(k => k.GiverId == SelectedFromUserId);
-            }
-
-            if (!string.IsNullOrWhiteSpace(SelectedToUserId))
-            {
-                filterQuery = filterQuery.Where(k => k.ReceiverId == SelectedToUserId);
-            }
-
-            if (SelectCompanyValueId.HasValue)
-            {
-                filterQuery = filterQuery.Where(k => k.CompanyIDValue == SelectCompanyValueId);
-            }
-
-            if (DateFrom.HasValue)
-            {
-                filterQuery = filterQuery.Where(k => k.CreatedAt >= DateFrom.Value.Date);
-            }
-
-            if (DateTo.HasValue)
-            {
-                var endExclusive = DateTo.Value.Date.AddDays(1);
-                filterQuery = filterQuery.Where(k => k.CreatedAt < endExclusive);
-            }
-
-            KudosList = await filterQuery.OrderByDescending(k => k.CreatedAt).ToListAsync();
-
+            KudosList = await KudosRepo.GetFilteredKudosStickers(SelectedFromUserId, SelectedToUserId, SelectCompanyValueId, DateFrom, DateTo);
         }
 
 
 
         public async Task FilterOptions()
         {
-            noSearchFound = false;   
-            var allKudos = await Context.KudosStickers.Include(s => s.Giver).Include(r => r.Receiver).Include(k => k.CompanyVal).OrderByDescending(k => k.CreatedAt).ToListAsync();
+            noSearchFound = false;
+            var allKudos = await KudosRepo.GetAllKudosStickers();
 
-            if (optionSelector == "1")
-            {
-                KudosList = allKudos.OrderBy(k => k.CreatedAt).ToList();
+            KudosList = await KudosRepo.GetFilteredOptions(optionSelector, CurrentStaffId);
 
-            }
-            else if (optionSelector == "2")
-            {
-                KudosList = allKudos.OrderByDescending(k => k.CreatedAt).ToList();
-            }
-            else if (optionSelector == "3")
-            {
-                KudosList = allKudos.GroupBy(k => k.GiverId).OrderByDescending(g => g.Count()).SelectMany(g => g.Select(k => k)).ToList();
-            } 
-            else if (optionSelector == "4")
-            {
-                KudosList = allKudos.GroupBy(k => k.ReceiverId).OrderByDescending(g => g.Count()).SelectMany(g => g).ToList();
-            }
-            else if (optionSelector == "5")
-            {
-                KudosList = allKudos.Where(k => k.GiverId == CurrentStaffId).ToList();
-            }
-            else if (optionSelector == "6")
-            {
-                KudosList = allKudos.Where(k => k.ReceiverId == CurrentStaffId).ToList();
-            }
-            else
-            {
-                KudosList = allKudos;
-            }
         }
 
         [Parameter]
@@ -183,7 +126,7 @@ namespace Kudos_Wall.Pages
         {
             if (string.IsNullOrWhiteSpace(SearchTerm))
             {
-                KudosList = await Context.KudosStickers.OrderByDescending(k => k.CreatedAt).ToListAsync();
+                KudosList = await KudosRepo.GetAllKudosStickers();
                 noSearchFound = false;
                 return;
             }
@@ -196,84 +139,29 @@ namespace Kudos_Wall.Pages
                 return;
             }
 
-            // Split search term into words
-            var words = SearchTerm.Split(' ', StringSplitOptions.RemoveEmptyEntries);
-
-            var query = Context.KudosStickers.AsQueryable();
-
-            // Require all words to be present in the Body (case-insensitive)
-            foreach (var word in words)
-            {
-                var temp = word; // Prevent modified closure issue
-                query = query.Where(k => k.Body.Contains(temp));
-            }
-
-            KudosList = await query.ToListAsync();
+            KudosList = await KudosRepo.SearchKudosSticker(SearchTerm);
             noSearchFound = KudosList.Count == 0;
-         
         }
 
         public async Task LikeKudosCounter(int kudosId)
         {
-            var kudos = await Context.KudosStickers.FindAsync(kudosId);
-            if (kudos == null || kudos.GiverId == CurrentStaffId)
+            bool likedKudos = await KudosRepo.AddLikeToKudos(kudosId, CurrentStaffId);
+            if (!likedKudos)
             {
                 return;
             }
 
-            var alreadyLiked = await Context.ReactionKudos
-                .AnyAsync(r => r.KudosIdPost == kudosId && r.StaffIdPostedOnKudos == CurrentStaffId);
-
-            if (alreadyLiked)
-            {
-                return;
-            }
-           
-            var reaction = new ReactionKudo
-            {
-                KudosIdPost = kudosId,
-                StaffIdPostedOnKudos = CurrentStaffId,
-                LikesCounter = 1
-            };
-            Context.ReactionKudos.Add(reaction);
-            await Context.SaveChangesAsync();
-            
-
-            KudosList = await Context.KudosStickers
-                .Include(s => s.Giver)
-                .Include(r => r.Receiver)
-                .Include(k => k.CompanyVal)
-                .Include(c => c.ReactionKudos)
-                .OrderByDescending(k => k.CreatedAt)
-                .ToListAsync();
-
+            KudosList = await KudosRepo.GetAllKudosStickers();
         }
 
         public async Task DeleteKudos(int kudosId)
         {
-            var kudos = await Context.KudosStickers
-                    .Include(k => k.ReactionKudos)
-                    .FirstOrDefaultAsync(k => k.KudosId == kudosId);
-
-            if (kudos != null)
+            var deleted = await KudosRepo.DeleteSingleKudos(kudosId);
+            if (!deleted)
             {
-
-                if (kudos.ReactionKudos != null && kudos.ReactionKudos.Any())
-                {
-                    Context.ReactionKudos.RemoveRange(kudos.ReactionKudos);
-                }
-
-                Context.KudosStickers.Remove(kudos);
-                await Context.SaveChangesAsync();
-
-                KudosList = await Context.KudosStickers
-                    .Include(s => s.Giver)
-                    .Include(r => r.Receiver)
-                    .Include(k => k.CompanyVal)
-                    .Include(c => c.ReactionKudos)
-                    .OrderByDescending(k => k.CreatedAt)
-                    .ToListAsync();
+                return;
             }
+            KudosList = await KudosRepo.GetAllKudosStickers();
         }
 
 

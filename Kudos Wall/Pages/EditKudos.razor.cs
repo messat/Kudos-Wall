@@ -4,19 +4,23 @@ using Microsoft.AspNetCore.Components;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.AspNetCore.Components.Authorization;
 using Kudos_Wall.Services.Interfaces;
+using Kudos_Wall.Repositories.Interfaces;
 
 namespace Kudos_Wall.Pages
 {
     public partial class EditKudos 
     {
         [Inject]
-        public AppKudosDbContext? Context { get; set; }
-
-        [Inject]
-        public NavigationManager NavigationManager { get; set; } = null!;
+        public IKudosRepository KudosRepo { get; set; } = null!;
 
         [Inject]
         public IAuthService AuthService { get; set; } = null!;
+        [Inject]
+        public IUserRepository UserRepo { get; set; } = null!;
+        [Inject]
+        public ICompanyValueRepository CompanyValueRepo { get; set; } = null!;
+        [Inject]
+        public NavigationManager NavigationManager { get; set; } = null!;
         public List<ApplicationUser> StaffList { get; set; } = new();
         public List<CompanyValue> CompanyValueList { get; set; } = new();
         public KudosSticker? EditKudosCard { get; set; } = new();
@@ -35,16 +39,15 @@ namespace Kudos_Wall.Pages
             HasLoaded = false;
             AccessDenied = false;
 
-            EditKudosCard = await Context.KudosStickers.Include(k => k.Giver).Include(k => k.Receiver).Include(k => k.CompanyVal).FirstOrDefaultAsync(k => k.KudosId == KudosId && k.GiverId == CurrentUserId);
-
-            if(EditKudosCard == null)
+            EditKudosCard = await KudosRepo.EditSingleKudosCardOwnerByUser(KudosId, CurrentUserId);
+            if(EditKudosCard == null || string.IsNullOrWhiteSpace(CurrentUserId))
             {
                 AccessDenied = true;
                 HasLoaded = true;
                 return;
             }
-            StaffList = await Context.Users.Where(n => n.Id != CurrentUserId).OrderBy(n => n.Name).ToListAsync();
-            CompanyValueList = await Context.CompanyValues.OrderBy(n => n.Name).ToListAsync();
+            StaffList = await UserRepo.GetAllStaffListExcludingUser(CurrentUserId);
+            CompanyValueList = await CompanyValueRepo.GetAllCompanyValues();
             HasLoaded = true;
         }
 
@@ -58,16 +61,13 @@ namespace Kudos_Wall.Pages
                 return;
             }
 
-            var kudos = await Context.KudosStickers.FirstOrDefaultAsync(k => k.KudosId == KudosId && k.GiverId == CurrentUserId);
+            var kudos = await KudosRepo.GetSingleKudosByIdAndUserOwner(KudosId, CurrentUserId);
             if (kudos == null) {
                 AccessDenied = true;
                 return; 
             }
 
-            kudos.Body = EditKudosCard.Body;
-            kudos.ReceiverId = EditKudosCard.ReceiverId;
-            kudos.CompanyIDValue = EditKudosCard.CompanyIDValue;
-            await Context.SaveChangesAsync();
+            await KudosRepo.SaveEditedKudosCard(kudos, EditKudosCard);
             NavigationManager.NavigateTo("/");
         }
 

@@ -1,5 +1,7 @@
 using Kudos_Wall.Data;
 using Kudos_Wall.Models;
+using Kudos_Wall.Repositories;
+using Kudos_Wall.Repositories.Interfaces;
 using Kudos_Wall.Services;
 using Kudos_Wall.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
@@ -36,6 +38,9 @@ namespace Kudos_Wall
 
             // Force auth everywhere; Identity UI pages have [AllowAnonymous]
             builder.Services.AddScoped<IAuthService, AuthService>();
+            builder.Services.AddScoped<IKudosRepository, KudosRepository>();
+            builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddScoped<ICompanyValueRepository, CompanyValueRepository>();
 
             builder.Services.AddAuthorization(options =>
             {
