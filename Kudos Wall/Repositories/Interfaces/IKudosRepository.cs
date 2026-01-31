@@ -12,5 +12,9 @@ namespace Kudos_Wall.Repositories.Interfaces
         Task<bool> AddLikeToKudos(int kudosId, string currentStaffId);
         Task<bool> DeleteSingleKudos(int kudosId);
         Task<int> CreateKudosSticker(KudosSticker kudos, string giverId);
+        Task<KudosSticker?> EditSingleKudosCardOwnerByUser(int kudosCardId, string? currentUserId);
+        Task<KudosSticker?> GetSingleKudosByIdAndUserOwner(int kudosCardId, string? currentUserId);
+        Task<bool> SaveEditedKudosCard(KudosSticker kudos, KudosSticker kudosCardToEdit);
+
     }
 }

@@ -175,6 +175,26 @@ namespace Kudos_Wall.Repositories
             return kudos.KudosId;
         }
 
+        public async Task<KudosSticker?> EditSingleKudosCardOwnerByUser(int kudosCardId, string? currentUserId)
+        {
+            return await _context.KudosStickers.Include(k => k.Giver).Include(k => k.Receiver).Include(k => k.CompanyVal).FirstOrDefaultAsync(k => k.KudosId == kudosCardId && k.GiverId == currentUserId);
+        }
+
+        public async Task<KudosSticker?> GetSingleKudosByIdAndUserOwner(int kudosCardId, string? currentUserId)
+        {
+            return await _context.KudosStickers.FirstOrDefaultAsync(k => k.KudosId == kudosCardId && k.GiverId == currentUserId);
+        }
+
+        public async Task<bool> SaveEditedKudosCard(KudosSticker kudos, KudosSticker kudosCardToEdit)
+        {
+            kudos.Body = kudosCardToEdit.Body;
+            kudos.ReceiverId = kudosCardToEdit.ReceiverId;
+            kudos.CompanyIDValue = kudosCardToEdit.CompanyIDValue;
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+
 
     }
     }

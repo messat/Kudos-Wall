@@ -13,9 +13,6 @@ namespace Kudos_Wall.Pages
     public partial class Index : ComponentBase
     {
         [Inject]
-        public AppKudosDbContext? Context { get; set; }
-
-        [Inject]
         public IAuthService AuthService { get; set; } = null!;
         [Inject]
         public IUserRepository UserRepo { get; set; } = null!;

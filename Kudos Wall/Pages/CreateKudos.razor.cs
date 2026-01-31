@@ -12,8 +12,6 @@ namespace Kudos_Wall.Pages {
     public partial class CreateKudos : ComponentBase
     {
         [Inject]
-        public AppKudosDbContext? Context { get; set; }
-        [Inject]
         public NavigationManager NavigationManager { get; set; } = null!;
 
         [Inject]
