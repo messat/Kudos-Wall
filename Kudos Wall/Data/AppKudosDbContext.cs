@@ -6,18 +6,27 @@ namespace Kudos_Wall.Data
 {
     public class AppKudosDbContext : IdentityDbContext<ApplicationUser>
     {
-        protected readonly IConfiguration Configuration;
+        protected readonly IConfiguration? Configuration;
         //This reads the connection string from the app.developmentsettings.json
-        public AppKudosDbContext(IConfiguration configuration)
+        //public AppKudosDbContext(IConfiguration configuration)
+        //{
+        //    Configuration = configuration;
+        //}
+
+        public AppKudosDbContext(DbContextOptions<AppKudosDbContext> options) : base(options)
         {
-            Configuration = configuration;
         }
 
+
         //Gets the value of connection string from KudosDb Json file
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-        {
-            optionsBuilder.UseSqlServer(Configuration.GetConnectionString("KudosDb"));
-        }
+
+        //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    if (Configuration != null)
+        //    {
+        //        optionsBuilder.UseSqlServer(Configuration.GetConnectionString("KudosDb"));
+        //    }
+        //}
 
         //Entity creation in the database
         public DbSet<CompanyValue> CompanyValues { get; set; }
