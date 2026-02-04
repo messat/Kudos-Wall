@@ -7,6 +7,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Kudos Wall", "Kudos Wall\Ku
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KudosWall.Tests", "KudosWall.Tests\KudosWall.Tests.csproj", "{C666BF67-4BC5-4063-8342-FF1C462B6033}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "KudosWall.IntegrationTests", "KudosWall.IntegrationTests\KudosWall.IntegrationTests.csproj", "{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -41,6 +43,18 @@ Global
 		{C666BF67-4BC5-4063-8342-FF1C462B6033}.Release|x64.Build.0 = Release|Any CPU
 		{C666BF67-4BC5-4063-8342-FF1C462B6033}.Release|x86.ActiveCfg = Release|Any CPU
 		{C666BF67-4BC5-4063-8342-FF1C462B6033}.Release|x86.Build.0 = Release|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Debug|x64.Build.0 = Debug|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Debug|x86.Build.0 = Debug|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Release|x64.ActiveCfg = Release|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Release|x64.Build.0 = Release|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Release|x86.ActiveCfg = Release|Any CPU
+		{D09B53FB-58EB-4E20-BFE5-95D0F1DEF99C}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
