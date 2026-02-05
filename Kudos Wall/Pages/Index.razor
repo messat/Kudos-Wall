@@ -13,7 +13,7 @@
 @if (!string.IsNullOrWhiteSpace(currentUserName))
 {
     <div class="d-flex justify-content-center align-items-center mb-4 gap-1">
-        <img src="@currentUserAvatar" class="avatar avatar-36 bg-light rounded-circle text-white avatar-custom" alt="@currentUserName avatar"  />
+        <img src="@currentUserAvatar" class="avatar avatar-36 bg-light rounded-circle text-white avatar-custom" width="36" height="36" loading="lazy" decoding="async" alt="@currentUserName avatar"  />
         <span class="fw-semibold text-muted">Logged in as: @currentUserName</span>
     </div>
 }
@@ -105,7 +105,7 @@
         </div>
         <div class="card-body">
             <p class="card-title h5"><strong style="text-decoration: underline">To</strong> @kudos.Receiver.Name 
-                <img src="@kudos.Receiver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" alt="@kudos.Receiver.Name Receiver Avatar" /></p>
+                <img src="@kudos.Receiver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" width="36" height="36" loading="lazy" decoding="async" alt="@kudos.Receiver.Name Receiver Avatar" /></p>
 
             <p class="card-text body-text-kudos mb-1">@kudos.Body</p>
 
@@ -162,7 +162,7 @@
                             }
                            
                 <p class="card-title h5 my-0"><strong style="text-decoration: underline">From</strong> @kudos.Giver.Name
-                <img src="@kudos.Giver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" alt="@kudos.Giver.Name Giver Avatar" /></p>
+                <img src="@kudos.Giver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" width="36" height="36" loading="lazy" decoding="async" alt="@kudos.Giver.Name Giver Avatar" /></p>
           </div>
             <div class="card-footer footer-kudos d-flex justify-content-center position-relative">
                 <span class="mx-auto">@kudos.CreatedAt.ToString("dd MMMM yyyy")</span>
