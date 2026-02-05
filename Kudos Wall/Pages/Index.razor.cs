@@ -52,6 +52,9 @@ namespace Kudos_Wall.Pages
         public DateTime? DateFrom { get; set; }
         public DateTime? DateTo { get; set; }
 
+        public bool isSpinning;
+
+        public string? DateRangeError { get; set; }
 
         protected override async Task OnInitializedAsync()
         {
@@ -106,8 +109,26 @@ namespace Kudos_Wall.Pages
         //This is the query that applies the filtered query search. 
         public async Task ApplyFiltersAsync()
         {
+            var today = DateTime.Today;
+            if (DateFrom.HasValue && DateFrom.Value.Date > today)
+            {
+                DateFrom = today;
+            }
+            if(DateTo.HasValue && DateTo.Value.Date > today)
+            {
+                DateTo = today;
+            }
+
+            if(DateFrom.HasValue && DateTo.HasValue && (DateFrom.Value > DateTo.Value))
+            {
+                DateRangeError = "Date To cannot be earlier than Date From.";
+                return;
+            }
+            DateRangeError = null;
             KudosList = await KudosRepo.GetFilteredKudosStickers(SelectedFromUserId, SelectedToUserId, SelectCompanyValueId, DateFrom, DateTo);
         }
+
+
 
 
 
@@ -141,6 +162,23 @@ namespace Kudos_Wall.Pages
 
             KudosList = await KudosRepo.SearchKudosSticker(SearchTerm);
             noSearchFound = KudosList.Count == 0;
+        }
+
+        private async Task ResetFiltersAndReload()
+        {
+            isSpinning = true;
+
+            optionSelector = "0";
+            SelectedFromUserId = "";
+            SelectedToUserId = "";
+            SelectCompanyValueId = null;
+            DateFrom = null;
+            DateTo = null;
+
+            KudosList = await KudosRepo.GetAllKudosStickers();
+
+            await Task.Delay(250);
+            isSpinning = false;
         }
 
         public async Task LikeKudosCounter(int kudosId)

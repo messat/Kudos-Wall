@@ -89,6 +89,31 @@
         border: none;
     }
 
+.refresh-btn {
+    border: 0;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+
+.refresh-icon {
+    display: inline-block;
+    transition: transform 250ms ease-in-out;
+    color: #9E2F84;
+}
+
+.refresh-icon.spin {
+        transform: rotate(180deg);
+}
+
+.date-alert {
+    width: auto;
+    max-width: 40%;
+    margin: 15px auto;
+    padding: 3px;
+    font-size: 1rem;
+    border-radius: 8px;
+}
 
 .trash-icon {
     font-size: 20px;
