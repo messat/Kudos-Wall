@@ -18,6 +18,12 @@
     </div>
 }
 
+<div class="d-flex justify-content-center">
+    <button type="button" class="refresh-btn" @onclick="ResetFiltersAndReload" aria-label="Reset filters">
+        <i class="bi bi-arrow-clockwise fs-4 refresh-icon @(isSpinning ? "spin" : "")"></i>
+    </button>
+</div>
+
 
 
 <div class="container">
@@ -40,10 +46,11 @@
     <label class="form-label mb-1" for="whoFrom">Who From:</label>
         <select class="form-select filter-select" id="whoFrom" @bind="SelectedFromUserId" @bind:after="ApplyFiltersAsync">
 
+
         <option value="">Any</option>
             @foreach(var staff in UserOptions)
             {
-            <option value="@staff.Id">@staff.Name</option>
+                <option value="@staff.Id">@staff.Name</option>
             }
 </select>
 </div>
@@ -75,17 +82,24 @@
         <div class="col-6 col-sm-6 col-md-3 col-lg-2">
             <label class="form-label mb-1" for="dateFrom">Date From:</label>
 
-            <input type="date" class="form-control filter-select" id="dateFrom" @bind="DateFrom" @bind:after="ApplyFiltersAsync" />
+            <input type="date" class="form-control filter-select" id="dateFrom" @bind="DateFrom" @bind:after="ApplyFiltersAsync" max="@DateTime.Today.ToString("yyyy-MM-dd")"/>
         </div>
 
         <div class="col-12 col-sm-6 col-md-3 col-lg-2">
             <label class="form-label mb-1" for="dateTo">Date To:</label>
 
-            <input type="date" class="form-control filter-select" id="dateTo" @bind="DateTo" @bind:after="ApplyFiltersAsync" />
+            <input type="date" class="form-control filter-select" id="dateTo" @bind="DateTo" @bind:after="ApplyFiltersAsync" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
         </div>
 
     </div>
 
+    @if (!string.IsNullOrWhiteSpace(DateRangeError))
+    {
+        
+        <div class="alert alert-danger date-alert d-flex justify-content-center" role="alert">
+            <p class="mt-1">@DateRangeError</p>
+        </div>
+    }
 
 
     <div class="row">
@@ -224,6 +238,7 @@
 @code {
     public int? HoveredPenKudosId { get; set; }
 
+
     protected override async Task OnParametersSetAsync()
     {
         await SearchKudos();
@@ -238,8 +253,7 @@
     {
         HoveredPenKudosId = null;
     }
-
-    
+   
 }
 
 
