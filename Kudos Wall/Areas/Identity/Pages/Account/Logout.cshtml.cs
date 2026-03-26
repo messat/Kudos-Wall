@@ -17,11 +17,19 @@ namespace Kudos_Wall.Areas.Identity.Pages.Account
     {
         private readonly SignInManager<ApplicationUser> _signInManager;
         private readonly ILogger<LogoutModel> _logger;
+        private readonly IConfiguration _configuration;
+        public string GoogleMapsApiKey { get; set; }
 
-        public LogoutModel(SignInManager<ApplicationUser> signInManager, ILogger<LogoutModel> logger)
+
+        public LogoutModel(SignInManager<ApplicationUser> signInManager, ILogger<LogoutModel> logger, IConfiguration configuration)
         {
             _signInManager = signInManager;
             _logger = logger;
+            _configuration = configuration;
+        }
+        public void OnGet()
+        {
+            GoogleMapsApiKey = _configuration["GoogleMaps:ApiKey"] ?? string.Empty;
         }
 
         [HttpGet][HttpPost]
