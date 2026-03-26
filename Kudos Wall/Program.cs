@@ -17,7 +17,8 @@ namespace Kudos_Wall
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            var connectionString = builder.Configuration.GetConnectionString("KudosDb");
+            var connectionString = builder.Configuration.GetConnectionString("KudosDb")
+                ?? throw new InvalidOperationException("Connection for Kudos Db not found.");
 
             builder.Services.AddRazorPages(options =>
             {

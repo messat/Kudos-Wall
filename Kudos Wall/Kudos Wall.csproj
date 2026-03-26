@@ -5,6 +5,7 @@
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <RootNamespace>Kudos_Wall</RootNamespace>
+    <UserSecretsId>ca0565eb-0e70-410d-8d24-61db13a47ca6</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
