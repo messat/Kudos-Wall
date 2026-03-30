@@ -19,7 +19,7 @@ variables:
   testProject: 'KudosWall.Tests/KudosWall.Tests.csproj'
   artifactName: 'kudoswall-drop'
   azureServiceConnection: 'Service-Connection-KW'
-  developmentWebAppName: kudos-wall-app-dev'
+  developmentWebAppName: 'kudos-wall-app-dev'
 
 stages:
   - stage: Build
