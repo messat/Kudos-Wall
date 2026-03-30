@@ -47,14 +47,8 @@ steps:
     projects: '$(testProject)'
     arguments: '--configuration $(buildConfiguration) --no-build --filter "FullyQualifiedName!~HomePageTest"'
 
-- task: DotNetCoreCLI@2
+- script: dotnet publish "$(webProject)" --configuration $(buildConfiguration) --output "$(Build.ArtifactStagingDirectory)" --no-build
   displayName: 'Publish web app'
-  inputs:
-    command: 'publish'
-    publishWebProjects: false
-    projects: '$(webProject)'
-    arguments: '--configuration $(buildConfiguration) --output $(Build.ArtifactStagingDirectory)'
-    zipAfterPublish: false
 
 - task: PublishBuildArtifacts@1
   displayName: 'Publish build artifact'
