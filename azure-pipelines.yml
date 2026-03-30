@@ -3,6 +3,12 @@ trigger:
     include:
       - develop
 
+parameters:
+  - name: deployToDevelopment
+    displayName: 'Deploy to Development'
+    type: boolean
+    default: false
+
 pool:
   name: 'KudosWall-Self-Hosted'
 
@@ -12,47 +18,83 @@ variables:
   webProject: 'Kudos Wall/Kudos Wall.csproj'
   testProject: 'KudosWall.Tests/KudosWall.Tests.csproj'
   artifactName: 'kudoswall-drop'
+  azureServiceConnection: 'Service-Connection-KW'
+  developmentWebAppName: kudos-wall-app-dev'
 
-steps:
-- task: UseDotNet@2
-  displayName: 'Install .NET 7 SDK'
-  inputs:
-    packageType: 'sdk'
-    version: '7.0.x'
+stages:
+  - stage: Build
+    displayName: 'Build and Test'
+    jobs:
+      - job: BuildJob
+        displayName: 'Build, Test, and Publish'
+        steps:
+          - task: UseDotNet@2
+            displayName: 'Install .NET 7 SDK'
+            inputs:
+              packageType: 'sdk'
+              version: '7.0.x'
 
-- task: DotNetCoreCLI@2
-  displayName: 'Restore solution'
-  inputs:
-    command: 'restore'
-    projects: '$(solution)'
+          - task: DotNetCoreCLI@2
+            displayName: 'Restore solution'
+            inputs:
+              command: 'restore'
+              projects: '$(solution)'
 
-- task: DotNetCoreCLI@2
-  displayName: 'Build web project'
-  inputs:
-    command: 'build'
-    projects: '$(webProject)'
-    arguments: '--configuration $(buildConfiguration) --no-restore'
+          - task: DotNetCoreCLI@2
+            displayName: 'Build web project'
+            inputs:
+              command: 'build'
+              projects: '$(webProject)'
+              arguments: '--configuration $(buildConfiguration) --no-restore'
 
-- task: DotNetCoreCLI@2
-  displayName: 'Build test project'
-  inputs:
-    command: 'build'
-    projects: '$(testProject)'
-    arguments: '--configuration $(buildConfiguration) --no-restore'
+          - task: DotNetCoreCLI@2
+            displayName: 'Build test project'
+            inputs:
+              command: 'build'
+              projects: '$(testProject)'
+              arguments: '--configuration $(buildConfiguration) --no-restore'
 
-- task: DotNetCoreCLI@2
-  displayName: 'Run unit tests except HomePageTest'
-  inputs:
-    command: 'test'
-    projects: '$(testProject)'
-    arguments: '--configuration $(buildConfiguration) --no-build --filter "FullyQualifiedName!~HomePageTest"'
+          - task: DotNetCoreCLI@2
+            displayName: 'Run unit tests except HomePageTest'
+            inputs:
+              command: 'test'
+              projects: '$(testProject)'
+              arguments: '--configuration $(buildConfiguration) --no-build --filter "FullyQualifiedName!~HomePageTest"'
 
-- script: dotnet publish "$(webProject)" --configuration $(buildConfiguration) --output "$(Build.ArtifactStagingDirectory)" --no-build
-  displayName: 'Publish web app'
+          - script: dotnet publish "$(webProject)" --configuration $(buildConfiguration) --output "$(Build.ArtifactStagingDirectory)" --no-build
+            displayName: 'Publish web app'
 
-- task: PublishBuildArtifacts@1
-  displayName: 'Publish build artifact'
-  inputs:
-    PathtoPublish: '$(Build.ArtifactStagingDirectory)'
-    ArtifactName: '$(artifactName)'
-    publishLocation: 'Container'
+          - task: PublishBuildArtifacts@1
+            displayName: 'Publish build artifact'
+            inputs:
+              PathtoPublish: '$(Build.ArtifactStagingDirectory)'
+              ArtifactName: '$(artifactName)'
+              publishLocation: 'Container'
+
+  - stage: DeployDevelopment
+    displayName: 'Deploy to Development'
+    dependsOn: Build
+    condition: and(succeeded(), eq('${{ parameters.deployToDevelopment }}', 'true'))
+    jobs:
+      - deployment: DeployToDevelopment
+        displayName: 'Deploy to Development App Service'
+        environment: 'KudosWall-Development'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@0
+                  displayName: 'Download build artifact'
+                  inputs:
+                    buildType: 'current'
+                    downloadType: 'single'
+                    artifactName: '$(artifactName)'
+                    downloadPath: '$(Pipeline.Workspace)'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy to Development App Service'
+                  inputs:
+                    azureSubscription: '$(azureServiceConnection)'
+                    appType: 'webApp'
+                    appName: '$(developmentWebAppName)'
+                    package: '$(Pipeline.Workspace)/$(artifactName)'
