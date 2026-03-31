@@ -223,115 +223,115 @@ namespace Kudos_Wall.Migrations
 
                     b.ToTable("KudosSticker", (string)null);
 
-                    b.HasData(
-                        new
-                        {
-                            KudosId = 1,
-                            Body = "Great teamwork on the last project!",
-                            CompanyIDValue = 2,
-                            CreatedAt = new DateTime(2025, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "06ef40a7-97e1-4bf1-ae35-bd2d9745cc1e",
-                            ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        },
-                        new
-                        {
-                            KudosId = 2,
-                            Body = "Impressive resilience during the deadline crunch.",
-                            CompanyIDValue = 3,
-                            CreatedAt = new DateTime(2025, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "42752271-8e0a-4040-b496-e85285c93631",
-                            ReceiverId = "46c04775-208a-43c7-9321-0fe9507a2cab"
-                        },
-                        new
-                        {
-                            KudosId = 3,
-                            Body = "Excellent code review!",
-                            CompanyIDValue = 4,
-                            CreatedAt = new DateTime(2025, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "476e9556-63b6-41be-ae1c-39571532b493",
-                            ReceiverId = "9c016857-5bf9-472b-ba20-646148693b81"
-                        },
-                        new
-                        {
-                            KudosId = 4,
-                            Body = "Thanks for the design help.",
-                            CompanyIDValue = 7,
-                            CreatedAt = new DateTime(2025, 3, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "a077233f-7a08-4922-9baf-2c508f86e046",
-                            ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
-                        },
-                        new
-                        {
-                            KudosId = 5,
-                            Body = "Great support during deployment.",
-                            CompanyIDValue = 5,
-                            CreatedAt = new DateTime(2025, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "abbc119f-d37c-48fb-b719-860a41f2b604",
-                            ReceiverId = "e2b6a63b-62d0-47c2-9dce-9687ba1eb170"
-                        },
-                        new
-                        {
-                            KudosId = 6,
-                            Body = "Appreciate your HR guidance.",
-                            CompanyIDValue = 6,
-                            CreatedAt = new DateTime(2025, 4, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c",
-                            ReceiverId = "42752271-8e0a-4040-b496-e85285c93631"
-                        },
-                        new
-                        {
-                            KudosId = 7,
-                            Body = "Outstanding QA work!",
-                            CompanyIDValue = 7,
-                            CreatedAt = new DateTime(2025, 4, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
-                            ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
-                        },
-                        new
-                        {
-                            KudosId = 8,
-                            Body = "Great leadership in the sprint.",
-                            CompanyIDValue = 9,
-                            CreatedAt = new DateTime(2025, 4, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "e2b6a63b-62d0-47c2-9dce-9687ba1eb170",
-                            ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
-                        },
-                        new
-                        {
-                            KudosId = 9,
-                            Body = "Thanks for the quick bug fix.",
-                            CompanyIDValue = 10,
-                            CreatedAt = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
-                            ReceiverId = "42752271-8e0a-4040-b496-e85285c93631"
-                        },
-                        new
-                        {
-                            KudosId = 10,
-                            Body = "Excellent documentation.",
-                            CompanyIDValue = 4,
-                            CreatedAt = new DateTime(2025, 5, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
-                            ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        },
-                        new
-                        {
-                            KudosId = 11,
-                            Body = "Great product vision.",
-                            CompanyIDValue = 8,
-                            CreatedAt = new DateTime(2025, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "42752271-8e0a-4040-b496-e85285c93631",
-                            ReceiverId = "06ef40a7-97e1-4bf1-ae35-bd2d9745cc1e"
-                        },
-                        new
-                        {
-                            KudosId = 12,
-                            Body = "Thanks for onboarding help.",
-                            CompanyIDValue = 7,
-                            CreatedAt = new DateTime(2025, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = "a077233f-7a08-4922-9baf-2c508f86e046",
-                            ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        });
+                    //b.HasData(
+                    //    new
+                    //    {
+                    //        KudosId = 1,
+                    //        Body = "Great teamwork on the last project!",
+                    //        CompanyIDValue = 2,
+                    //        CreatedAt = new DateTime(2025, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "06ef40a7-97e1-4bf1-ae35-bd2d9745cc1e",
+                    //        ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 2,
+                    //        Body = "Impressive resilience during the deadline crunch.",
+                    //        CompanyIDValue = 3,
+                    //        CreatedAt = new DateTime(2025, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "42752271-8e0a-4040-b496-e85285c93631",
+                    //        ReceiverId = "46c04775-208a-43c7-9321-0fe9507a2cab"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 3,
+                    //        Body = "Excellent code review!",
+                    //        CompanyIDValue = 4,
+                    //        CreatedAt = new DateTime(2025, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "476e9556-63b6-41be-ae1c-39571532b493",
+                    //        ReceiverId = "9c016857-5bf9-472b-ba20-646148693b81"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 4,
+                    //        Body = "Thanks for the design help.",
+                    //        CompanyIDValue = 7,
+                    //        CreatedAt = new DateTime(2025, 3, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "a077233f-7a08-4922-9baf-2c508f86e046",
+                    //        ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 5,
+                    //        Body = "Great support during deployment.",
+                    //        CompanyIDValue = 5,
+                    //        CreatedAt = new DateTime(2025, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "abbc119f-d37c-48fb-b719-860a41f2b604",
+                    //        ReceiverId = "e2b6a63b-62d0-47c2-9dce-9687ba1eb170"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 6,
+                    //        Body = "Appreciate your HR guidance.",
+                    //        CompanyIDValue = 6,
+                    //        CreatedAt = new DateTime(2025, 4, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c",
+                    //        ReceiverId = "42752271-8e0a-4040-b496-e85285c93631"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 7,
+                    //        Body = "Outstanding QA work!",
+                    //        CompanyIDValue = 7,
+                    //        CreatedAt = new DateTime(2025, 4, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
+                    //        ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 8,
+                    //        Body = "Great leadership in the sprint.",
+                    //        CompanyIDValue = 9,
+                    //        CreatedAt = new DateTime(2025, 4, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "e2b6a63b-62d0-47c2-9dce-9687ba1eb170",
+                    //        ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 9,
+                    //        Body = "Thanks for the quick bug fix.",
+                    //        CompanyIDValue = 10,
+                    //        CreatedAt = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
+                    //        ReceiverId = "42752271-8e0a-4040-b496-e85285c93631"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 10,
+                    //        Body = "Excellent documentation.",
+                    //        CompanyIDValue = 4,
+                    //        CreatedAt = new DateTime(2025, 5, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
+                    //        ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 11,
+                    //        Body = "Great product vision.",
+                    //        CompanyIDValue = 8,
+                    //        CreatedAt = new DateTime(2025, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "42752271-8e0a-4040-b496-e85285c93631",
+                    //        ReceiverId = "06ef40a7-97e1-4bf1-ae35-bd2d9745cc1e"
+                    //    },
+                    //    new
+                    //    {
+                    //        KudosId = 12,
+                    //        Body = "Thanks for onboarding help.",
+                    //        CompanyIDValue = 7,
+                    //        CreatedAt = new DateTime(2025, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                    //        GiverId = "a077233f-7a08-4922-9baf-2c508f86e046",
+                    //        ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    });
                 });
 
             modelBuilder.Entity("Kudos_Wall.Models.ReactionKudo", b =>
@@ -360,77 +360,77 @@ namespace Kudos_Wall.Migrations
 
                     b.ToTable("ReactionKudo", (string)null);
 
-                    b.HasData(
-                        new
-                        {
-                            ReactionId = 1,
-                            KudosIdPost = 1,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
-                        },
-                        new
-                        {
-                            ReactionId = 2,
-                            KudosIdPost = 2,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
-                        },
-                        new
-                        {
-                            ReactionId = 3,
-                            KudosIdPost = 3,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
-                        },
-                        new
-                        {
-                            ReactionId = 4,
-                            KudosIdPost = 4,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        },
-                        new
-                        {
-                            ReactionId = 5,
-                            KudosIdPost = 5,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        },
-                        new
-                        {
-                            ReactionId = 6,
-                            KudosIdPost = 6,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        },
-                        new
-                        {
-                            ReactionId = 7,
-                            KudosIdPost = 7,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        },
-                        new
-                        {
-                            ReactionId = 8,
-                            KudosIdPost = 8,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        },
-                        new
-                        {
-                            ReactionId = 9,
-                            KudosIdPost = 9,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        },
-                        new
-                        {
-                            ReactionId = 10,
-                            KudosIdPost = 10,
-                            LikesCounter = 1,
-                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
-                        });
+                    //b.HasData(
+                    //    new
+                    //    {
+                    //        ReactionId = 1,
+                    //        KudosIdPost = 1,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 2,
+                    //        KudosIdPost = 2,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 3,
+                    //        KudosIdPost = 3,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 4,
+                    //        KudosIdPost = 4,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 5,
+                    //        KudosIdPost = 5,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 6,
+                    //        KudosIdPost = 6,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 7,
+                    //        KudosIdPost = 7,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 8,
+                    //        KudosIdPost = 8,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 9,
+                    //        KudosIdPost = 9,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    },
+                    //    new
+                    //    {
+                    //        ReactionId = 10,
+                    //        KudosIdPost = 10,
+                    //        LikesCounter = 1,
+                    //        StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
+                    //    });
                 });
 
             modelBuilder.Entity("Kudos_Wall.Models.Staff", b =>
