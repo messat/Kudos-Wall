@@ -9,6 +9,11 @@ parameters:
     type: boolean
     default: false
 
+  - name: deployToUAT
+    displayName: 'Deploy to UAT'
+    type: boolean
+    default: false
+
 pool:
   name: 'KudosWall-Self-Hosted'
 
@@ -18,8 +23,12 @@ variables:
   webProject: 'Kudos Wall/Kudos Wall.csproj'
   testProject: 'KudosWall.Tests/KudosWall.Tests.csproj'
   artifactName: 'kudoswall-drop'
-  azureServiceConnection: 'Service-Connection-KW'
+
+  devAzureServiceConnection: 'Service-Connection-KW-Dev'
+  uatAzureServiceConnection: 'Service-Connection-KW-UAT'
+
   developmentWebAppName: 'kudos-wall-app-dev'
+  uatWebAppName: 'kudos-wall-app-uat'
 
 stages:
   - stage: Build
@@ -74,7 +83,7 @@ stages:
   - stage: DeployDevelopment
     displayName: 'Deploy to Development'
     dependsOn: Build
-    condition: and(succeeded(), eq('${{ parameters.deployToDevelopment }}', 'true'))
+    condition: and(succeeded(), eq('${{ parameters.deployToDevelopment }}', true))
     jobs:
       - deployment: DeployToDevelopment
         displayName: 'Deploy to Development App Service'
@@ -94,7 +103,35 @@ stages:
                 - task: AzureWebApp@1
                   displayName: 'Deploy to Development App Service'
                   inputs:
-                    azureSubscription: '$(azureServiceConnection)'
+                    azureSubscription: '$(devAzureServiceConnection)'
                     appType: 'webApp'
                     appName: '$(developmentWebAppName)'
+                    package: '$(Pipeline.Workspace)/$(artifactName)'
+
+  - stage: DeployUAT
+    displayName: 'Deploy to UAT'
+    dependsOn: Build
+    condition: and(succeeded(), eq('${{ parameters.deployToUAT }}', true))
+    jobs:
+      - deployment: DeployToUAT
+        displayName: 'Deploy to UAT App Service'
+        environment: 'KudosWall-UAT'
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - task: DownloadBuildArtifacts@0
+                  displayName: 'Download build artifact'
+                  inputs:
+                    buildType: 'current'
+                    downloadType: 'single'
+                    artifactName: '$(artifactName)'
+                    downloadPath: '$(Pipeline.Workspace)'
+
+                - task: AzureWebApp@1
+                  displayName: 'Deploy to UAT App Service'
+                  inputs:
+                    azureSubscription: '$(uatAzureServiceConnection)'
+                    appType: 'webApp'
+                    appName: '$(uatWebAppName)'
                     package: '$(Pipeline.Workspace)/$(artifactName)'
