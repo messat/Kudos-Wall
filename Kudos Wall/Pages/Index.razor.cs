@@ -153,7 +153,7 @@ namespace Kudos_Wall.Pages
             }
 
             // Only allow search if input is letters, numbers, and spaces
-            if (!System.Text.RegularExpressions.Regex.IsMatch(SearchTerm, @"^[A-Za-z0-9 ]+$"))
+            if (!System.Text.RegularExpressions.Regex.IsMatch(SearchTerm, @"^[A-Za-z0-9 \-]+$"))
             {
                 KudosList = new List<KudosSticker>();
                 noSearchFound = true;
