@@ -1,0 +1,80 @@
+﻿.card-border {
+    border: 2px solid grey;
+}
+
+.microsoft-partner {
+    margin-top: -20px;
+}
+
+.login-heading {
+    color: #9E2F84;
+    margin-top: -30px;
+}
+
+#usernameInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #usernameInput:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+#passwordInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #passwordInput:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+#confirmPasswordInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+#confirmPasswordInput:focus {
+    border: 3px solid #9E2F84;
+    box-shadow: 3px 3px 3px #9E2F84;
+}
+
+
+    .login-btn {
+        background-color: #9E2F84;
+        color: white
+    }
+
+    .login-btn:hover {
+        box-shadow: 5px 5px 10px #C266A3;
+        background-color: #9E2F84;
+        color: white
+    }
+
+.register-link {
+    margin-top: 30px;
+    text-align: center;
+}
+
+    .register-link > a {
+        color: #6C1D5D;
+        text-decoration: none;
+    }
+
+    .register-link:hover {
+        text-decoration: forestgreen underline;
+    }
+
+    .register-link > a:hover {
+        color: forestgreen
+    }

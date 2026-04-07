@@ -22,6 +22,83 @@ namespace Kudos_Wall.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("Kudos_Wall.Models.ApplicationUser", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<int>("AccessFailedCount")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Avatar")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<bool>("EmailConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<bool>("LockoutEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<DateTimeOffset?>("LockoutEnd")
+                        .HasColumnType("datetimeoffset");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("NormalizedEmail")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedUserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("PasswordHash")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("PhoneNumber")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("PhoneNumberConfirmed")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("SecurityStamp")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<bool>("TwoFactorEnabled")
+                        .HasColumnType("bit");
+
+                    b.Property<string>("UserName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedEmail")
+                        .HasDatabaseName("EmailIndex");
+
+                    b.HasIndex("NormalizedUserName")
+                        .IsUnique()
+                        .HasDatabaseName("UserNameIndex")
+                        .HasFilter("[NormalizedUserName] IS NOT NULL");
+
+                    b.ToTable("AspNetUsers", (string)null);
+                });
+
             modelBuilder.Entity("Kudos_Wall.Models.CompanyValue", b =>
                 {
                     b.Property<int>("CompanyValueId")
@@ -128,11 +205,13 @@ namespace Kudos_Wall.Migrations
                         .HasColumnType("datetime2")
                         .HasDefaultValueSql("GetDate()");
 
-                    b.Property<int>("GiverId")
-                        .HasColumnType("int");
+                    b.Property<string>("GiverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
-                    b.Property<int>("ReceiverId")
-                        .HasColumnType("int");
+                    b.Property<string>("ReceiverId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("KudosId");
 
@@ -151,8 +230,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Great teamwork on the last project!",
                             CompanyIDValue = 2,
                             CreatedAt = new DateTime(2025, 1, 16, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 1,
-                            ReceiverId = 2
+                            GiverId = "06ef40a7-97e1-4bf1-ae35-bd2d9745cc1e",
+                            ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         },
                         new
                         {
@@ -160,8 +239,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Impressive resilience during the deadline crunch.",
                             CompanyIDValue = 3,
                             CreatedAt = new DateTime(2025, 2, 10, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 2,
-                            ReceiverId = 3
+                            GiverId = "42752271-8e0a-4040-b496-e85285c93631",
+                            ReceiverId = "46c04775-208a-43c7-9321-0fe9507a2cab"
                         },
                         new
                         {
@@ -169,8 +248,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Excellent code review!",
                             CompanyIDValue = 4,
                             CreatedAt = new DateTime(2025, 3, 5, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 4,
-                            ReceiverId = 1
+                            GiverId = "476e9556-63b6-41be-ae1c-39571532b493",
+                            ReceiverId = "9c016857-5bf9-472b-ba20-646148693b81"
                         },
                         new
                         {
@@ -178,8 +257,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Thanks for the design help.",
                             CompanyIDValue = 7,
                             CreatedAt = new DateTime(2025, 3, 12, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 5,
-                            ReceiverId = 6
+                            GiverId = "a077233f-7a08-4922-9baf-2c508f86e046",
+                            ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
                         },
                         new
                         {
@@ -187,8 +266,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Great support during deployment.",
                             CompanyIDValue = 5,
                             CreatedAt = new DateTime(2025, 4, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 7,
-                            ReceiverId = 9
+                            GiverId = "abbc119f-d37c-48fb-b719-860a41f2b604",
+                            ReceiverId = "e2b6a63b-62d0-47c2-9dce-9687ba1eb170"
                         },
                         new
                         {
@@ -196,8 +275,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Appreciate your HR guidance.",
                             CompanyIDValue = 6,
                             CreatedAt = new DateTime(2025, 4, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 8,
-                            ReceiverId = 5
+                            GiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c",
+                            ReceiverId = "42752271-8e0a-4040-b496-e85285c93631"
                         },
                         new
                         {
@@ -205,8 +284,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Outstanding QA work!",
                             CompanyIDValue = 7,
                             CreatedAt = new DateTime(2025, 4, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 3,
-                            ReceiverId = 5
+                            GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
+                            ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
                         },
                         new
                         {
@@ -214,8 +293,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Great leadership in the sprint.",
                             CompanyIDValue = 9,
                             CreatedAt = new DateTime(2025, 4, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 10,
-                            ReceiverId = 2
+                            GiverId = "e2b6a63b-62d0-47c2-9dce-9687ba1eb170",
+                            ReceiverId = "a1cf4b34-46f1-4d5c-8044-03092c2526c3"
                         },
                         new
                         {
@@ -223,8 +302,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Thanks for the quick bug fix.",
                             CompanyIDValue = 10,
                             CreatedAt = new DateTime(2025, 5, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 6,
-                            ReceiverId = 4
+                            GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
+                            ReceiverId = "42752271-8e0a-4040-b496-e85285c93631"
                         },
                         new
                         {
@@ -232,8 +311,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Excellent documentation.",
                             CompanyIDValue = 4,
                             CreatedAt = new DateTime(2025, 5, 8, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 9,
-                            ReceiverId = 8
+                            GiverId = "9c016857-5bf9-472b-ba20-646148693b81",
+                            ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         },
                         new
                         {
@@ -241,8 +320,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Great product vision.",
                             CompanyIDValue = 8,
                             CreatedAt = new DateTime(2025, 5, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 2,
-                            ReceiverId = 10
+                            GiverId = "42752271-8e0a-4040-b496-e85285c93631",
+                            ReceiverId = "06ef40a7-97e1-4bf1-ae35-bd2d9745cc1e"
                         },
                         new
                         {
@@ -250,8 +329,8 @@ namespace Kudos_Wall.Migrations
                             Body = "Thanks for onboarding help.",
                             CompanyIDValue = 7,
                             CreatedAt = new DateTime(2025, 5, 22, 0, 0, 0, 0, DateTimeKind.Unspecified),
-                            GiverId = 1,
-                            ReceiverId = 7
+                            GiverId = "a077233f-7a08-4922-9baf-2c508f86e046",
+                            ReceiverId = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         });
                 });
 
@@ -269,8 +348,9 @@ namespace Kudos_Wall.Migrations
                     b.Property<int>("LikesCounter")
                         .HasColumnType("int");
 
-                    b.Property<int>("StaffIdPostedOnKudos")
-                        .HasColumnType("int");
+                    b.Property<string>("StaffIdPostedOnKudos")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
 
                     b.HasKey("ReactionId");
 
@@ -286,70 +366,70 @@ namespace Kudos_Wall.Migrations
                             ReactionId = 1,
                             KudosIdPost = 1,
                             LikesCounter = 1,
-                            StaffIdPostedOnKudos = 2
+                            StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
                         },
                         new
                         {
                             ReactionId = 2,
                             KudosIdPost = 2,
-                            LikesCounter = 2,
-                            StaffIdPostedOnKudos = 3
+                            LikesCounter = 1,
+                            StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
                         },
                         new
                         {
                             ReactionId = 3,
                             KudosIdPost = 3,
                             LikesCounter = 1,
-                            StaffIdPostedOnKudos = 4
+                            StaffIdPostedOnKudos = "42752271-8e0a-4040-b496-e85285c93631"
                         },
                         new
                         {
                             ReactionId = 4,
                             KudosIdPost = 4,
-                            LikesCounter = 3,
-                            StaffIdPostedOnKudos = 5
+                            LikesCounter = 1,
+                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         },
                         new
                         {
                             ReactionId = 5,
                             KudosIdPost = 5,
-                            LikesCounter = 2,
-                            StaffIdPostedOnKudos = 6
+                            LikesCounter = 1,
+                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         },
                         new
                         {
                             ReactionId = 6,
                             KudosIdPost = 6,
                             LikesCounter = 1,
-                            StaffIdPostedOnKudos = 7
+                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         },
                         new
                         {
                             ReactionId = 7,
                             KudosIdPost = 7,
-                            LikesCounter = 2,
-                            StaffIdPostedOnKudos = 8
+                            LikesCounter = 1,
+                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         },
                         new
                         {
                             ReactionId = 8,
                             KudosIdPost = 8,
                             LikesCounter = 1,
-                            StaffIdPostedOnKudos = 9
+                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         },
                         new
                         {
                             ReactionId = 9,
                             KudosIdPost = 9,
-                            LikesCounter = 2,
-                            StaffIdPostedOnKudos = 10
+                            LikesCounter = 1,
+                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         },
                         new
                         {
                             ReactionId = 10,
                             KudosIdPost = 10,
                             LikesCounter = 1,
-                            StaffIdPostedOnKudos = 1
+                            StaffIdPostedOnKudos = "38788fd7-5c92-4875-8101-da4d7aa1f67c"
                         });
                 });
 
@@ -363,9 +443,7 @@ namespace Kudos_Wall.Migrations
 
                     b.Property<string>("Avatar")
                         .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("nvarchar(max)")
-                        .HasDefaultValue("https://media.istockphoto.com/id/1495088043/vector/user-profile-icon-avatar-or-person-icon-profile-picture-portrait-symbol-default-portrait.jpg?s=612x612&w=0&k=20&c=dhV2p1JwmloBTOaGAtaA3AW1KSnjsdMt7-U_3EZElZ0=");
+                        .HasColumnType("nvarchar(max)");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -394,109 +472,140 @@ namespace Kudos_Wall.Migrations
 
                     b.HasKey("StaffId");
 
-                    b.ToTable("Staff", (string)null);
+                    b.ToTable("Staffs");
+                });
 
-                    b.HasData(
-                        new
-                        {
-                            StaffId = 1,
-                            Avatar = "https://images.g2crowd.com/uploads/vendor/image/359/13bbb369c8268754a786f3dce328f6ce.jpeg",
-                            Email = "muhammad.essat@blacklightsoftware.com",
-                            Name = "Muhammad Essat",
-                            Password = "example-password",
-                            Role = "Apprentice",
-                            Username = "messat"
-                        },
-                        new
-                        {
-                            StaffId = 2,
-                            Avatar = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTX-s-Tbt1K1rhp6DNidZ_FTrdxyzhwSifWdg&s",
-                            Email = "alex.morgan@example.com",
-                            Name = "Alex Morgan",
-                            Password = "example-password",
-                            Role = "Manager",
-                            Username = "alexm"
-                        },
-                        new
-                        {
-                            StaffId = 3,
-                            Avatar = "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg",
-                            Email = "jamie.parker@example.com",
-                            Name = "Jamie Parker",
-                            Password = "example-password",
-                            Role = "Apprentice",
-                            Username = "jamiep"
-                        },
-                        new
-                        {
-                            StaffId = 4,
-                            Avatar = "https://images.g2crowd.com/uploads/vendor/image/359/13bbb369c8268754a786f3dce328f6ce.jpeg",
-                            Email = "noah.reed@example.com",
-                            Name = "Noah Reed",
-                            Password = "example-password",
-                            Role = "Apprentice",
-                            Username = "noahr"
-                        },
-                        new
-                        {
-                            StaffId = 5,
-                            Avatar = "https://as2.ftcdn.net/jpg/00/64/96/29/1000_F_64962998_hDIyfUASfUlCAscgL54c1jwm1qjMNCmu.jpg",
-                            Email = "daniel.carter@example.com",
-                            Name = "Daniel Carter",
-                            Password = "example-password",
-                            Role = "Manager",
-                            Username = "danielc"
-                        },
-                        new
-                        {
-                            StaffId = 6,
-                            Avatar = "https://media.istockphoto.com/id/1495088043/vector/user-profile-icon-avatar-or-person-icon-profile-picture-portrait-symbol-default-portrait.jpg?s=612x612&w=0&k=20&c=dhV2p1JwmloBTOaGAtaA3AW1KSnjsdMt7-U_3EZElZ0=",
-                            Email = "laura.stone@example.com",
-                            Name = "Laura Stone",
-                            Password = "example-password",
-                            Role = "Admin",
-                            Username = "lauras"
-                        },
-                        new
-                        {
-                            StaffId = 7,
-                            Avatar = "https://cdn-b.saashub.com/images/app/service_logos/200/hqur1f25chjb/large.png?1649850423",
-                            Email = "harper.ellis@example.com",
-                            Name = "Harper Ellis",
-                            Password = "example-password",
-                            Role = "Junior",
-                            Username = "harpere"
-                        },
-                        new
-                        {
-                            StaffId = 8,
-                            Avatar = "https://media.istockphoto.com/id/1495088043/vector/user-profile-icon-avatar-or-person-icon-profile-picture-portrait-symbol-default-portrait.jpg?s=612x612&w=0&k=20&c=dhV2p1JwmloBTOaGAtaA3AW1KSnjsdMt7-U_3EZElZ0=",
-                            Email = "adam.brooks@example.com",
-                            Name = "Adam Brooks",
-                            Password = "example-password",
-                            Role = "Software developer",
-                            Username = "adamb"
-                        },
-                        new
-                        {
-                            StaffId = 9,
-                            Avatar = "https://upload.wikimedia.org/wikipedia/commons/0/0e/BYD_Auto_Logo.svg",
-                            Email = "rachel.taylor@example.com",
-                            Name = "Rachel Taylor",
-                            Password = "example-password",
-                            Role = "Project manager",
-                            Username = "rachelt"
-                        },
-                        new
-                        {
-                            StaffId = 10,
-                            Avatar = "https://eu-images.contentstack.com/v3/assets/blt10e444bce2d36aa8/blt93753bd0e7404496/6525e8282365a642aaec8bd1/Sales-Team.jpg",
-                            Email = "jordan.wells@example.com",
-                            Name = "Jordan Wells",
-                            Password = "example-password",
-                            Role = "Senior Consultant",
-                            Username = "jordanw"
-                        });
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRole", b =>
+                {
+                    b.Property<string>("Id")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ConcurrencyStamp")
+                        .IsConcurrencyToken()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Name")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.Property<string>("NormalizedName")
+                        .HasMaxLength(256)
+                        .HasColumnType("nvarchar(256)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("NormalizedName")
+                        .IsUnique()
+                        .HasDatabaseName("RoleNameIndex")
+                        .HasFilter("[NormalizedName] IS NOT NULL");
+
+                    b.ToTable("AspNetRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("RoleId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetRoleClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ClaimType")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ClaimValue")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserClaims", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderKey")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("ProviderDisplayName")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("UserId")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("LoginProvider", "ProviderKey");
+
+                    b.HasIndex("UserId");
+
+                    b.ToTable("AspNetUserLogins", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("RoleId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.HasKey("UserId", "RoleId");
+
+                    b.HasIndex("RoleId");
+
+                    b.ToTable("AspNetUserRoles", (string)null);
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.Property<string>("UserId")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("LoginProvider")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Name")
+                        .HasColumnType("nvarchar(450)");
+
+                    b.Property<string>("Value")
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("UserId", "LoginProvider", "Name");
+
+                    b.ToTable("AspNetUserTokens", (string)null);
                 });
 
             modelBuilder.Entity("Kudos_Wall.Models.KudosSticker", b =>
@@ -507,13 +616,13 @@ namespace Kudos_Wall.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Kudos_Wall.Models.Staff", "Giver")
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", "Giver")
                         .WithMany("GivenKudos")
                         .HasForeignKey("GiverId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
-                    b.HasOne("Kudos_Wall.Models.Staff", "Receiver")
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", "Receiver")
                         .WithMany("ReceivedKudos")
                         .HasForeignKey("ReceiverId")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -534,7 +643,7 @@ namespace Kudos_Wall.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("Kudos_Wall.Models.Staff", "Staff")
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", "Staff")
                         .WithMany("Reactions")
                         .HasForeignKey("StaffIdPostedOnKudos")
                         .OnDelete(DeleteBehavior.Restrict)
@@ -545,6 +654,66 @@ namespace Kudos_Wall.Migrations
                     b.Navigation("Staff");
                 });
 
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityRoleClaim<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserClaim<string>", b =>
+                {
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserLogin<string>", b =>
+                {
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserRole<string>", b =>
+                {
+                    b.HasOne("Microsoft.AspNetCore.Identity.IdentityRole", null)
+                        .WithMany()
+                        .HasForeignKey("RoleId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Microsoft.AspNetCore.Identity.IdentityUserToken<string>", b =>
+                {
+                    b.HasOne("Kudos_Wall.Models.ApplicationUser", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("Kudos_Wall.Models.ApplicationUser", b =>
+                {
+                    b.Navigation("GivenKudos");
+
+                    b.Navigation("Reactions");
+
+                    b.Navigation("ReceivedKudos");
+                });
+
             modelBuilder.Entity("Kudos_Wall.Models.CompanyValue", b =>
                 {
                     b.Navigation("StickerKudos");
@@ -553,15 +722,6 @@ namespace Kudos_Wall.Migrations
             modelBuilder.Entity("Kudos_Wall.Models.KudosSticker", b =>
                 {
                     b.Navigation("ReactionKudos");
-                });
-
-            modelBuilder.Entity("Kudos_Wall.Models.Staff", b =>
-                {
-                    b.Navigation("GivenKudos");
-
-                    b.Navigation("Reactions");
-
-                    b.Navigation("ReceivedKudos");
                 });
 #pragma warning restore 612, 618
         }

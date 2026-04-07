@@ -1,0 +1,19 @@
+﻿<div class="d-flex" role="search">
+    <input class="form-control me-2 wide-search"
+           type="search"
+           placeholder="Search by Kudos Value"
+           aria-label="Search"
+           @bind="@searchInput" />
+
+    <button class="btn btn-light" @onclick="OnSearch">Search</button>
+</div>
+
+@code {
+    private string searchInput { get; set; } = "";
+
+    private void OnSearch()
+    {
+        // Replace with actual logic, e.g. navigate to search page or filter Kudos list
+        Console.WriteLine($"Searching for: {searchInput}");
+    }
+}

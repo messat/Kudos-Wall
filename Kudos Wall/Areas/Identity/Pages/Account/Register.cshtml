@@ -1,0 +1,63 @@
+﻿@page
+@model RegisterModel
+
+<div class="container">
+    <div class="row">
+
+        <div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded col-12 col-sm-12 col-md-10 col-lg-7 col-xl-6 col-xxl-5" id="register-form" tabindex="-1">
+    <img src="https://media.licdn.com/dms/image/v2/C561BAQG5wFYAVGANdg/company-background_10000/company-background_10000/0/1584111935380/blacklight_software_cover?e=2147483647&v=beta&t=TF0EDS8klIxNAZGu5G4gtkCQbnSS3MFZmUtGbphpNdg" class="img-fluid rounded mx-auto microsoft-partner my-2" height="120" width="400" alt="Microsoft Gold Partner logo with CPU chip" />
+            <h1 class="h3 text-center register-heading">Register At Blacklight Kudos</h1>
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" class="mx-4">
+                <hr />
+
+                <div class="mb-3">
+
+            
+            <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Name" class="form-control" autocomplete="name" aria-required="true" placeholder="Muhammad Essat" id="fullNameInput" autofocus />
+                <label asp-for="Input.Name">Full Name</label>
+                <span asp-validation-for="Input.Name" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Role" class="form-control" autocomplete="on" aria-required="true" placeholder="Apprentice, Software Developer, Project Manager" id="roleInput"/>
+                <label asp-for="Input.Role">Role</label>
+                <span asp-validation-for="Input.Role" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Avatar" class="form-control" autocomplete="off" aria-required="true" placeholder="Enter your URL image address" id="avatarInput" />
+                <label asp-for="Input.Avatar">Avatar</label>
+                <span asp-validation-for="Input.Avatar" class="text-danger"></span>
+            </div>
+
+
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Email" class="form-control" autocomplete="on" aria-required="true" placeholder="name@example.com" id="emailInput" />
+                <label asp-for="Input.Email">Email</label>
+                <span asp-validation-for="Input.Email" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.Password" class="form-control" autocomplete="off" aria-required="true" placeholder="password" id="passwordInput" />
+                <label asp-for="Input.Password">Password</label>
+                <span asp-validation-for="Input.Password" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                        <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="off" aria-required="true" placeholder="password" id="confirmPasswordInput" />
+                <label asp-for="Input.ConfirmPassword">Confirm Password</label>
+                <span asp-validation-for="Input.ConfirmPassword" class="text-danger"></span>
+            </div>
+            <button id="registerSubmit" type="submit" class="w-100 btn btn-lg register-btn my-2">Register</button>
+        </div>
+        </form>
+    </div>
+
+    </div>
+
+</div>
+    
+
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

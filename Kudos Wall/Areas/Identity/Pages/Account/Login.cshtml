@@ -1,0 +1,51 @@
+﻿@page
+@model LoginModel
+
+
+<div class="container">
+    <div class="row">
+
+        <div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded col-12 col-sm-12 col-md-9 col-lg-6 col-xl-5 col-xxl-5">
+    <img src="https://www.blacklightsoftware.com/media/1666/ms-partner.png?anchor=center&mode=crop&width=1000&height=650&rnd=133111659070000000" class="rounded mx-auto microsoft-partner" height="150" width="200" alt="Microsoft Gold Partner logo" />
+    <p class="h3 text-center login-heading">Kudos Wall Log In</p>
+    <form class="mx-4" method="post">
+        <hr />
+
+        <div class="mb-3">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+            <label asp-for="Input.Email" class="form-label">Email</label>
+            <input asp-for="Input.Email" type="email" class="form-control form-control-lg" autocomplete="username" id="usernameInput" placeholder="Enter Your Email" autofocus>
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Password" class="form-label">Password</label>
+            <input asp-for="Input.Password" type="password" class="form-control form-control-lg" autocomplete="off" id="passwordInput" placeholder="Enter Your Password">
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <div class="checkbox mb-3">
+            <label asp-for="Input.RememberMe" class="form-label">
+                <input class="form-check-input" asp-for="Input.RememberMe" />
+                @Html.DisplayNameFor(m => m.Input.RememberMe)
+            </label>
+        </div>
+
+        <div class="text-center d-grid mt-4">
+            <button type="submit" class="btn btn-lg login-btn">Log In Kudos Wall</button>
+        </div>
+        <div>
+            <p class="register-link">
+                <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Register A New Member</a>
+        </p>
+        </div>
+    </form>
+
+</div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

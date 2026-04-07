@@ -1,0 +1,105 @@
+﻿.card-border {
+    border: 2px solid grey;
+}
+
+.microsoft-partner {
+    margin-top: -20px;
+
+}
+
+.register-heading {
+   color: #9E2F84;
+   margin-bottom: -10px;
+}
+
+#fullNameInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+#fullNameInput:focus {
+    border: 3px solid #9E2F84;
+    box-shadow: 3px 3px 3px #9E2F84;
+}
+
+#roleInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #roleInput:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+#avatarInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #avatarInput:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+#emailInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #emailInput:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+#avatarInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #avatarInput:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+
+#passwordInput {
+    transition: 0.5s;
+    border: 3px solid #ccc;
+    outline: none;
+    box-shadow: none !important;
+}
+
+
+    #passwordInput:focus {
+        border: 3px solid #9E2F84;
+        box-shadow: 3px 3px 3px #9E2F84;
+    }
+
+
+.register-btn {
+    background-color: #9E2F84;
+    color: white
+}
+
+    .register-btn:hover {
+        box-shadow: 5px 5px 10px #C266A3;
+        background-color: #9E2F84;
+        color: white
+    }
+

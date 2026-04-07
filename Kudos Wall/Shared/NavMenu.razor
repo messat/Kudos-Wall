@@ -1,9 +1,13 @@
 ﻿@inject NavigationManager Navigation
+@inject AuthenticationStateProvider AuthenticationStateProvider
 
-<nav class="navbar navbar-expand-lg shadow-lg mt-2 mb-5 rounded mx-2" style="background-color: #9E2F84" data-bs-theme="light">
+
+
+
+<nav class="navbar navbar-expand-lg shadow-lg mt-2 mb-4 rounded mx-2 navbar-dark" style="background-color: #9E2F84" data-bs-theme="light">
     <div class="container-fluid">
-        <a class="navbar-brand" href="#">
-            <img src="https://pbs.twimg.com/profile_images/1265212439773282305/hffDO4_D_400x400.jpg" alt="Bootstrap" width="50" height="50">
+        <a class="navbar-brand" href="/">
+            <img src="https://pbs.twimg.com/profile_images/1265212439773282305/hffDO4_D_400x400.jpg" class="rounded-1" alt="Blacklight Software Logo" width="50" height="50">
         </a>
         <a class="navbar-brand brand-title fw-semibold text-center" href="/">Blacklight Software Kudos Wall</a>
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -14,27 +18,45 @@
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" aria-current="page" href="/">Home</a>
                 </li>
+                @if (isLoggedIn)
+                {
                 <li class="nav-item">
                     <a class="nav-link links-nav fw-medium" href="/kudos/create">Add Kudos</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link links-nav fw-medium" href="/kudos/login">Login</a>
+                    <a class="nav-link links-nav fw-medium" href="/Identity/Account/Logout">Logout</a>
+                    </li>
+                } else
+                {
+                <li class="nav-item">
+                        <a class="nav-link links-nav fw-medium" href="/Identity/Account/Login">Login</a>
                 </li>
-              
+                }
+                
             </ul>
+               
+
+          
+            @if(isLoggedIn)
+            {
             <form class="d-flex" role="search" @onsubmit="(e => { OnSearch(); })">
-                <input class="form-control me-2 wide-search" type="search" placeholder="Search by Kudos Value" aria-label="Search" @bind="searchInput"/>
+                <input class="form-control me-2 wide-search" type="search" placeholder="Search by Kudos Body" aria-label="Search" @bind="searchInput"
+                maxlength="30"
+                />
                 <button class="btn btn-light" type="submit">Search</button>
-            </form>
+            </form>  
+            }
         </div>
     </div>
 </nav>
 
 @code {
     private string searchInput = "";
+    private bool isLoggedIn = false;
+
 
     private void OnSearch()
-        {
+    {
         if (!string.IsNullOrWhiteSpace(searchInput))
         {
             Navigation.NavigateTo($"/search/{searchInput}");
@@ -43,5 +65,45 @@
         {
             Navigation.NavigateTo("/");
         }
+    }
+
+    protected override async Task OnInitializedAsync()
+    {
+        AuthenticationStateProvider.AuthenticationStateChanged += OnAuthenticationStateChanged;
+        await SetLoginState();
+    }
+
+    private async Task SetLoginState()
+    {
+        var authState = await AuthenticationStateProvider.GetAuthenticationStateAsync();
+        var user = authState.User;
+        isLoggedIn = user.Identity?.IsAuthenticated ?? false;
+        StateHasChanged();
+    }
+
+    private void OnAuthenticationStateChanged(Task<AuthenticationState> task)
+    {
+        InvokeAsync(async () =>
+        {
+            await SetLoginState();
+        });
+    }
+
+    public void Dispose()
+    {
+        AuthenticationStateProvider.AuthenticationStateChanged -= OnAuthenticationStateChanged;
+    }
+
+    public void ValidateInput(ChangeEventArgs e)
+    {
+        var input = e.Value?.ToString() ?? "";
+        var filtered = new string(input.Where(c => char.IsLetterOrDigit(c)).ToArray());
+        if (filtered.Length > 30)
+        {
+            filtered = filtered.Substring(0, 30);
+        }
+        searchInput = filtered;
+
+
     }
 }

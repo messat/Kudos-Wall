@@ -1,86 +1,259 @@
 ﻿@page "/"
 @page "/search/{SearchTerm}"
 <PageTitle>Index</PageTitle>
+@using Microsoft.AspNetCore.Components.Forms
+
+
+<h2 class="fw-semibold text-center mb-4 heading-title">
+    @typedTitle<span class="cursor">|</span>
+</h2>
+
+
+
+@if (!string.IsNullOrWhiteSpace(currentUserName))
+{
+    <div class="d-flex justify-content-center align-items-center mb-4 gap-1">
+        <img src="@currentUserAvatar" class="avatar avatar-36 bg-light rounded-circle text-white avatar-custom" width="36" height="36" loading="lazy" decoding="async" alt="@currentUserName avatar"  />
+        <span class="fw-semibold text-muted">Logged in as: @currentUserName</span>
+    </div>
+}
+
+<div class="d-flex justify-content-center">
+    <button type="button" class="refresh-btn" @onclick="ResetFiltersAndReload" aria-label="Reset filters">
+        <i class="bi bi-arrow-clockwise fs-4 refresh-icon @(isSpinning ? "spin" : "")"></i>
+    </button>
+</div>
 
 
 
 <div class="container">
-    <div class="filter-option">
-        <select class="form-select-md" @bind="optionSelector" @bind:after="FilterOptions">
+    <div class="filter-option d-flex align-content-center gap-2">
+        <label class="form-label mb-0" for="sortBy">Sort By:</label>
+        <select class="form-select-md" id="sortBy" @bind="optionSelector" @bind:after="FilterOptions">
             <option value="0" selected>Sort By</option>
             <option value="1">Ascending Date</option>
             <option value="2">Descending Date</option>
             <option value="3">Top Givers</option>
             <option value="4">Top Receivers</option>
+            <option value="5">Assigned By Me</option>
+            <option value="6">Kudos Given To Me</option>
         </select>
     </div>
+
+
+    <div class="row g-2 align-items-end mb-3 justify-content-between">
+        <div class="col-6 col-sm-6 col-md-3 col-lg-2">
+    <label class="form-label mb-1" for="whoFrom">Who From:</label>
+        <select class="form-select filter-select" id="whoFrom" @bind="SelectedFromUserId" @bind:after="ApplyFiltersAsync">
+
+
+        <option value="">Any</option>
+            @foreach(var staff in UserOptions)
+            {
+                <option value="@staff.Id">@staff.Name</option>
+            }
+</select>
+</div>
+
+        <div class="col-6 col-sm-6 col-md-3 col-lg-2">
+        <label class="form-label mb-1" for="whoTo">Who To:</label>
+        <select class="form-select filter-select" id="whoTo" @bind="SelectedToUserId" @bind:after="ApplyFiltersAsync">
+
+            <option value="">Any</option>
+            @foreach (var staff in UserOptions)
+            {
+                <option value="@staff.Id">@staff.Name</option>
+            }
+        </select>
+    </div>
+
+        <div class="col-6 col-sm-6 col-md-3 col-lg-2">
+            <label class="form-label mb-1" for="companyValue">Company Values:</label>
+            <select class="form-select filter-select" id="companyValue" @bind="SelectCompanyValueId" @bind:after="ApplyFiltersAsync">
+
+                <option value="">Company Value...</option>
+                @foreach (var compVal in CompanyValueOptions)
+                {
+                    <option value="@compVal.CompanyValueId">@compVal.Name</option>
+                }
+            </select>
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-3 col-lg-2">
+            <label class="form-label mb-1" for="dateFrom">Date From:</label>
+
+            <input type="date" class="form-control filter-select" id="dateFrom" @bind="DateFrom" @bind:after="ApplyFiltersAsync" max="@DateTime.Today.ToString("yyyy-MM-dd")"/>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+            <label class="form-label mb-1" for="dateTo">Date To:</label>
+
+            <input type="date" class="form-control filter-select" id="dateTo" @bind="DateTo" @bind:after="ApplyFiltersAsync" max="@DateTime.Today.ToString("yyyy-MM-dd")" />
+        </div>
+
+    </div>
+
+    @if (!string.IsNullOrWhiteSpace(DateRangeError))
+    {
+        
+        <div class="alert alert-danger date-alert d-flex justify-content-center" role="alert">
+            <p class="mt-1">@DateRangeError</p>
+        </div>
+    }
+
+
     <div class="row">
         @if(!@noSearchFound){
 
         
 @foreach (var kudos in KudosList)
 {
-   var userHasLiked = kudos.ReactionKudos.Any(r => r.StaffIdPostedOnKudos == currentStaffId);
+                var userHasLiked = kudos.ReactionKudos.Any(r => r.StaffIdPostedOnKudos == CurrentStaffId);
+                bool isOwner = kudos.GiverId == CurrentStaffId;
 
-    <div class="col-4">
+                <div class="col-12 col-sm-12 col-md-6 col-lg-4 d-flex justify-content-center" @key="kudos.KudosId">
         
-    <div class="card text-center kudos-card shadow-lg bg-white rounded">
+    <div class="card text-center kudos-card shadow-lg bg-white rounded mx-auto w-100">
         <div class="card-header header-kudos" style="background-color:#@kudos.CompanyVal.ColourKudosTag">
             @kudos.CompanyVal.Name
         </div>
         <div class="card-body">
-            <h5 class="card-title"><strong style="text-decoration: underline">To</strong> @kudos.Receiver.Name 
-                <img src="@kudos.Receiver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" /></h5>
+            <p class="card-title h5"><strong style="text-decoration: underline">To</strong> @kudos.Receiver.Name 
+                <img src="@kudos.Receiver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" width="36" height="36" loading="lazy" decoding="async" alt="@kudos.Receiver.Name Receiver Avatar" /></p>
 
             <p class="card-text body-text-kudos mb-1">@kudos.Body</p>
-                            @if (!userHasLiked)
+
+                            @if (!userHasLiked && !isOwner)
                             {
-                            <form @onsubmit="() => LikeKudosCounter(kudos.KudosId)">
-                                <button type="submit" class="btn btn-link p-0 m-0 icon-thumbs-up">
-                                    <i class="bi bi-hand-thumbs-up" style="color: #9E2F84;"></i>
-                                 </button>
-                                    <span class="my-0">@kudos.ReactionKudos.Sum(r => r.LikesCounter)</span>
-                                </form>
+                                <button type="button"
+                                        class="btn btn-link p-0 m-0 icon-thumbs-up"
+                                        @onclick="() => LikeKudosCounter(kudos.KudosId)"
+                                        aria-label='@($"Like kudos for {kudos.Receiver.Name}")'
+                                        aria-describedby='@($"likes-count-{kudos.KudosId}")'>
+                                    <i class="bi bi-hand-thumbs-up" style="color: #9E2F84;" aria-hidden="true"></i>
+                                    <span class="visually-hidden">Like</span>
+                                </button>
+                                <span class="my-0" id='@($"likes-count-{kudos.KudosId}")' aria-live="polite">
+                                    @kudos.ReactionKudos.Sum(r => r.LikesCounter)
+                                </span>
                             } else
                             {
-                                <i class="bi bi-hand-thumbs-up-fill" style="color: #9E2F84;"></i>
-                                    <span class="my-0">@kudos.ReactionKudos.Sum(r => r.LikesCounter)</span>
-                                
-                            }
-                            @if(kudos.GiverId == currentStaffId)
-                            {
-                                <form @onsubmit="() => DeleteKudos(kudos.KudosId)" style="display: inline">
-                                    <button type="submit" class="btn btn-link p-0">
-                                <i class="bi bi-trash trash-icon"></i>
+                                if (isOwner)
+                                {
+                                    <button type="button"
+                                            class="btn btn-link p-0 m-0 icon-thumbs-up"
+                                            disabled aria-disabled="true"
+                                            title="You cannot like your own kudos"
+                                            aria-label="You cannot like your own kudos"
+                                            aria-describedby='@($"likes-count-{kudos.KudosId}")'>
+                                        <i class="bi bi-hand-thumbs-up" style="color: #9E2F84;" aria-hidden="true"></i>
                                     </button>
-                                </form>
+                                    <span class="my-0" id='@($"likes-count-{kudos.KudosId}")' aria-live="polite">
+                                        @kudos.ReactionKudos.Sum(r => r.LikesCounter)
+                                    </span>
+                                } else
+                                {
+                                    <i class="bi bi-hand-thumbs-up-fill" style="color: #9E2F84;" aria-hidden="true"></i>
+                                    <span class="visually-hidden">Liked</span>
+                                    <span class="my-0" id='@($"likes-count-{kudos.KudosId}")' role="status" aria-live="polite">
+                                        @kudos.ReactionKudos.Sum(r => r.LikesCounter)
+                                    </span>
+                                } 
+                            }
+
+                            @if(kudos.GiverId == CurrentStaffId)
+                            {
+                                <button type="button"
+                                        class="btn btn-link p-0"
+                                        aria-label='@($"Delete kudos for {kudos.Receiver.Name}")'
+                                        title="Delete kudos"
+                                        aria-haspopup="dialog"
+                                        aria-controls="deleteKudosModal"
+                                        @onclick="() => OpenDeleteModal(kudos.KudosId)">
+                                    <i class="bi bi-trash trash-icon" aria-hidden="true"></i>
+                                    <span class="visually-hidden">Delete</span>
+                                </button>
                             }
                            
-            <h5 class="card-title my-0"><strong style="text-decoration: underline">From</strong> @kudos.Giver.Name
-                <img src="@kudos.Giver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" /></h5>
-        </div>
-        <div class="card-footer footer-kudos">
-            @kudos.CreatedAt.ToString("dd MMMM yyyy")
+                <p class="card-title h5 my-0"><strong style="text-decoration: underline">From</strong> @kudos.Giver.Name
+                <img src="@kudos.Giver.Avatar" class="avatar avatar-36 bg-light rounded-circle text-white p-1" width="36" height="36" loading="lazy" decoding="async" alt="@kudos.Giver.Name Giver Avatar" /></p>
+          </div>
+            <div class="card-footer footer-kudos d-flex justify-content-center position-relative">
+                <span class="mx-auto">@kudos.CreatedAt.ToString("dd MMMM yyyy")</span>
+                            @if (isOwner)
+                            {
+                                if (HoveredPenKudosId == kudos.KudosId)
+                                {
+                                    <a href="@($"/kudos/edit/{kudos.KudosId}")" aria-label="Edit this Kudos">
+                                    <i class="bi bi-pen-fill pen-icon-edit position-absolute top-50 end-0 translate-middle-y me-3"
+                                       aria-hidden="true" @onblur="OutlinePen" @onmouseleave="OutlinePen"></i>
+                                       </a>
+                                }
+                                else
+                                {
+                                    <i class="bi bi-pen pen-icon-edit position-absolute top-50 end-0 translate-middle-y me-3"
+                                    tabindex="0" role="link" aria-label="Edit this Kudos"
+                                       @onmouseover="@(() => HoverPen(kudos.KudosId))" 
+                                       @onfocus="@(() => HoverPen(kudos.KudosId))"
+                                       @onmouseleave="OutlinePen"
+                                       @onblur="OutlinePen"></i>
+                                }
+                            }
         </div>
     </div>
 
     </div>
 
 }
-
+          
 } else {
     <p class="text-center search-not-found">No Search Result Found. Please Try Again.</p>
 }
     </div>
 
+    
+
+</div>
+
+
+<div class="modal fade" id="deleteKudosModal" tabindex="-1" role="dialog" aria-modal="true" aria-labelledby="deleteKudosModalLabel" aria-describedby="deleteKudosModalDescription" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="deleteKudosModalLabel">Delete Confirmation</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <p id="deleteKudosModalDescription">Are you sure you want to delete this Kudos?</p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal" autofocus>Cancel</button>
+        <button type="button" class="btn btn-danger" @onclick="ConfirmDeleteKudos">Delete</button>
+      </div>
+    </div>
+  </div>
 </div>
 
 
 @code {
+    public int? HoveredPenKudosId { get; set; }
+
+
     protected override async Task OnParametersSetAsync()
     {
         await SearchKudos();
     }
+
+    public void HoverPen(int kudosId)
+    {
+        HoveredPenKudosId = kudosId;
+    }
+
+    public void OutlinePen()
+    {
+        HoveredPenKudosId = null;
+    }
+   
 }
 
 

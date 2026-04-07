@@ -16,21 +16,20 @@ namespace Kudos_Wall.Models
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
 
-        public int GiverId { get; set; }
+        [Required]
+        public string GiverId { get; set; } = null!;
         [ForeignKey(nameof(GiverId))]
-        public Staff Giver { get; set; } = null!;
+        public ApplicationUser Giver { get; set; } = null!;
 
 
-        public int ReceiverId { get; set; }
+        public string ReceiverId { get; set; } = null!;
         [ForeignKey(nameof(ReceiverId))]
-        public Staff Receiver { get; set;} = null!;
+        public ApplicationUser Receiver { get; set;} = null!;
 
 
         public int CompanyIDValue { get; set; }
         [ForeignKey(nameof(CompanyIDValue))]
         public CompanyValue CompanyVal { get; set; } = null!;
-
-
 
         public ICollection<ReactionKudo> ReactionKudos { get; set; } = null!;
 

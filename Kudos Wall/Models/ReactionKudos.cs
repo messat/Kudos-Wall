@@ -16,9 +16,9 @@ namespace Kudos_Wall.Models
         public KudosSticker Kudos { get; set; } = null!;
 
 
-        public int StaffIdPostedOnKudos { get; set; }
+        public string StaffIdPostedOnKudos { get; set; } = null!;
         [ForeignKey(nameof(StaffIdPostedOnKudos))]
-        public Staff Staff { get; set; } = null!;
+        public ApplicationUser Staff { get; set; } = null!;
 
         
         public int LikesCounter { get; set; }

@@ -1,0 +1,95 @@
+﻿@page "/kudos/edit/{KudosId:int}"
+@attribute [Microsoft.AspNetCore.Authorization.Authorize]
+
+<PageTitle>Edit Kudos</PageTitle>
+
+<div class="container">
+    <div class="row justify-content-center">
+
+    <div class="card mx-auto card-border shadow-lg p-3 mb-5 bg-body rounded col-12 col-sm-12 col-md-9 col-lg-7 col-xl-6 col-xxl-5">
+    <img src="https://pbs.twimg.com/profile_images/1265212439773282305/hffDO4_D_400x400.jpg" class="img-fluid rounded mx-auto blacklight-logo p-2" height="150" width="150" alt="Blacklight Logo" />
+    <div class="heading-create d-flex justify-content-center">
+        <p class="h3 create-title">Edit Kudos</p>
+        <i class="bi bi-pen pen-icon"></i>
+    </div>
+
+    <form class="mx-4" @onsubmit="EditKudosCardSubmit" method="post">
+
+        @if(!HasLoaded)
+    {
+        <div class="text-center my-5">
+            <div class="spinner-border" role="status"></div>
+            <span class="ms-2">Loading...</span>
+                    </div>
+        }
+        
+        else if (AccessDenied)
+         {
+             <div class="alert alert-danger" role="alert">
+                 Access Denied. You can only the edit kudos you created.
+             </div>
+                    
+        }
+
+        else
+        {
+        <div class="mb-3">
+            <label for="messageInput" class="form-label mx-lg-1">Message</label>
+            <textarea type="text" class="form-control form-control-lg" id="messageInput" aria-describedby="userHelp" 
+            placeholder="Enter Kudos Message" style="height: 100px" @bind="@EditKudosCard.Body" maxlength="150" @ref="_messageInput"></textarea>
+        </div>
+        
+
+         <div class="mb-3">
+            <label for="assignedTo" class="form-label">Assigned To</label>
+            <select class="form-select" id="assignedTo" aria-label="Floating label select example" @bind="EditKudosCard.ReceiverId">
+                <option selected value="">Give Kudos To:</option>
+                @if (StaffList != null)
+                {
+                    @foreach (var staff in StaffList)
+                    {
+                        <option value="@staff.Id">@staff.Name</option>
+                    }
+                }
+            </select>
+
+        </div> 
+
+         <div class="mb-3">
+            <label for="companyValue" class="form-label">Company Value</label>
+            <select class="form-select" id="companyValue" aria-label="Floating label select example" @bind="EditKudosCard.CompanyIDValue">
+                <option selected="">Corresponding Company Value:</option>
+                @foreach (var companyVal in CompanyValueList)
+                {
+                    <option value="@companyVal.CompanyValueId">@companyVal.Name</option>
+                }
+
+            </select>
+        </div> 
+
+        <div class="text-center d-grid mt-4">
+            <button type="submit" class="btn btn-lg edit-kudos-btn">Edit Kudos</button>
+        </div>
+       }
+     </form> 
+
+</div>
+
+    </div>
+
+</div>
+
+
+@code {
+    private ElementReference _messageInput;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender && HasLoaded && !AccessDenied)
+        {
+            await _messageInput.FocusAsync();
+        }
+    }
+
+}
+
