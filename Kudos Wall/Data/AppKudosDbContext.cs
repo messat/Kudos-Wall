@@ -30,7 +30,6 @@ namespace Kudos_Wall.Data
 
         //Entity creation in the database
         public DbSet<CompanyValue> CompanyValues { get; set; }
-        public DbSet<Staff> Staffs { get; set; }
         public DbSet<KudosSticker> KudosStickers { get; set; }
 
         public DbSet<ReactionKudo> ReactionKudos { get; set; }
