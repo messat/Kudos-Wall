@@ -2,13 +2,17 @@
     border: 2px solid grey;
 }
 
-.microsoft-partner {
-    margin-top: -20px;
+.login-icon {
+    color: #9E2F84;
+    font-size: 5rem;
+    line-height: 1;
+    text-align: center;
+    margin: 8px 0 12px;
 }
 
 .login-heading {
     color: #9E2F84;
-    margin-top: -30px;
+    margin-top: 0;
 }
 
 #usernameInput {
