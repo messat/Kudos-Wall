@@ -6,6 +6,7 @@ using Kudos_Wall.Services;
 using Kudos_Wall.Services.Interfaces;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Components.Authorization;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 
@@ -13,9 +14,20 @@ namespace Kudos_Wall
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
+
+            // Shared hosting has no Windows user profile to keep the sign-in keys in,
+            // so everyone would be signed out on every restart. A folder set in
+            // settings keeps the keys between restarts.
+            var keysFolder = builder.Configuration["DataProtection:KeysFolder"];
+            if (!string.IsNullOrWhiteSpace(keysFolder))
+            {
+                builder.Services.AddDataProtection()
+                    .SetApplicationName("KudosWall")
+                    .PersistKeysToFileSystem(new DirectoryInfo(Path.GetFullPath(Path.Combine(builder.Environment.ContentRootPath, keysFolder))));
+            }
 
             var connectionString = builder.Configuration.GetConnectionString("KudosDb")
                 ?? throw new InvalidOperationException("Connection for Kudos Db not found.");
@@ -91,7 +103,9 @@ namespace Kudos_Wall
             app.MapBlazorHub();
             app.MapFallbackToPage("/_Host");
 
-            app.Run();
+            await DatabaseStartup.RunAsync(app.Services, app.Configuration);
+
+            await app.RunAsync();
         }
     }
 }

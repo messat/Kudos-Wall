@@ -1,6 +1,10 @@
 ﻿@page
 @model LoginModel
-
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@{
+    // On the public demo, show the shared login as well as Register.
+    var demoEnabled = Configuration.GetValue<bool>("Demo:Enabled");
+}
 
 <div class="container">
     <div class="row">
@@ -10,6 +14,17 @@
     <p class="h3 text-center login-heading">Kudos Wall Log In</p>
     <form class="mx-4" method="post">
         <hr />
+
+        @if (demoEnabled)
+        {
+            <div class="alert alert-light border mb-3" role="note">
+                <p class="fw-bold mb-1">Try the demo</p>
+                <p class="mb-0">
+                    Email: @Configuration["Demo:Email"]<br />
+                    Password: @Configuration["Demo:Password"]
+                </p>
+            </div>
+        }
 
         <div class="mb-3">
         <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>

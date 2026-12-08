@@ -2,7 +2,7 @@
 
 A web app where colleagues thank each other in public. A kudos is a short message from one person to another, tagged with one of ten company values. Everyone who is signed in sees it on the wall and can like it.
 
-Built by Muhammad Essat during a software developer apprenticeship at Blacklight Software, as a Blazor Server app on .NET 7 with SQL Server and ASP.NET Core Identity.
+Built by Muhammad Essat during a software developer apprenticeship at Blacklight Software, as a Blazor Server app on .NET 10 with SQL Server and ASP.NET Core Identity.
 
 ![The Kudos Wall, with filters above a grid of kudos cards](docs/screenshots/kudos-wall.png)
 
@@ -59,23 +59,25 @@ The wall with two filters on: kudos from one person to another.
 
 | Area | What is used |
 |---|---|
-| App | Blazor Server on .NET 7, in C#. |
+| App | Blazor Server on .NET 10, in C#. |
 | Accounts | ASP.NET Core Identity. Its Log in, Register and Log out pages are scaffolded and restyled. |
-| Data | Entity Framework Core 7, code first, on SQL Server. |
+| Data | Entity Framework Core 10, code first, on SQL Server. |
 | Structure | Pages reach the database through repositories (`KudosRepository`, `UserRepository`, `CompanyValueRepository`) and find the signed-in user through `AuthService`. Each sits behind an interface and is registered for dependency injection in `Program.cs`. |
 | Look | Bootstrap 5.3 and Bootstrap Icons, plus the app's own CSS. The layout adapts down to phone width. |
 | In the browser | canvas-confetti, an applause sound, Bootstrap's modal and the Google Maps JavaScript API, all called through JavaScript interop. |
 | Tests | NUnit, Moq, bUnit, FluentAssertions and Selenium. |
-| Pipeline | Azure Pipelines: build, unit tests, then optional deployments to Azure App Service. |
+| Pipeline | GitHub Actions builds and runs the unit tests when `main` changes and on pull requests into `main`. The original Azure DevOps pipeline is kept as a record. |
+| Hosting | The live demo runs on MonsterASP.NET's free plan. It was first deployed to Azure App Service. |
 
 ## Repository layout
 
 ```
 Kudos Wall.sln
-azure-pipelines.yml            Build, test and deploy pipeline
+.github/workflows/             GitHub Actions: build and unit tests
+azure-pipelines.yml            The original Azure DevOps pipeline, kept as a record
 Kudos Wall/                    The web app
   Areas/Identity/Pages/        Log in, Register and Log out (Razor Pages)
-  Data/                        AppKudosDbContext: tables, relationships and seed data
+  Data/                        AppKudosDbContext, and the start-up jobs for the live demo
   Migrations/                  Entity Framework migrations
   Models/                      ApplicationUser, KudosSticker, ReactionKudo, CompanyValue
   Pages/                       The wall, Add kudos and Edit kudos (Blazor), the host page and layout
@@ -93,9 +95,9 @@ docs/screenshots/              The pictures in this README
 
 It needs:
 
-- The .NET SDK, version 7 or later, with the ASP.NET Core 7 runtime.
+- The .NET SDK, version 10 or later.
 - SQL Server. SQL Server Express is enough.
-- The Entity Framework tool: `dotnet tool install --global dotnet-ef --version 7.0.20`
+- The Entity Framework tool, version 10: `dotnet tool install --global dotnet-ef --version 10.0.15`. If an older one is installed, run the same command with `update` instead of `install`.
 - Optionally, a Google Maps JavaScript API key, for the map on the Log out page.
 
 Run each command from the folder that holds `Kudos Wall.sln`.
@@ -112,10 +114,10 @@ Run each command from the folder that holds `Kudos Wall.sln`.
    dotnet user-secrets set "GoogleMaps:ApiKey" "<your key>" --project "Kudos Wall/Kudos Wall.csproj"
    ```
 
-3. Create the database, stopping at the first migration. It makes the tables and the ten company values. See [Known limitations](#known-limitations) for why a new database stops there:
+3. Create the database. It makes the tables, the ten company values, ten sample users and twelve sample kudos:
 
    ```powershell
-   dotnet ef database update InitialCreate --project "Kudos Wall/Kudos Wall.csproj"
+   dotnet ef database update --project "Kudos Wall/Kudos Wall.csproj"
    ```
 
 4. Trust the development HTTPS certificate, once per machine:
@@ -130,7 +132,7 @@ Run each command from the folder that holds `Kudos Wall.sln`.
    dotnet run --project "Kudos Wall/Kudos Wall.csproj" --launch-profile https
    ```
 
-6. Open `https://localhost:7066`, choose Register A New Member, and register at least two accounts. You cannot give kudos to yourself, so one account has nobody to thank.
+6. Open `https://localhost:7066`, choose Register A New Member, and register an account. The sample users cannot sign in; they are there so the wall has kudos and people to thank.
 
 Use the `https` profile. The sign-in cookie is only sent over HTTPS, so signing in over `http` does not work.
 
@@ -140,8 +142,11 @@ Use the `https` profile. The sign-in cookie is only sent over HTTPS, so signing 
 |---|---|---|
 | `ConnectionStrings:KudosDb` | User secrets on a developer's machine. On a server, an app setting or environment variable named `ConnectionStrings__KudosDb`. | The SQL Server connection string. Every page that reads or writes data needs it. |
 | `GoogleMaps:ApiKey` | The same, as `GoogleMaps__ApiKey` on a server. | The key for the map on the Log out page. Without it the page still logs you out, but the map does not load. |
+| `Database:MigrateOnStartup` | `appsettings.Production.json`, where it is on. | Applies any missing migrations as the app starts, so an empty database sets itself up. Off on a developer's machine. |
+| `DataProtection:KeysFolder` | `appsettings.Production.json`. | Where the sign-in keys are saved, relative to the app's folder. Shared hosting has nowhere else to keep them, and without this everyone is signed out whenever the app restarts. |
+| `Demo:Enabled`, `Demo:Email`, `Demo:Password` | `appsettings.Production.json`. | Turns on the public demo. A shared account is created as the app starts and shown on the Log in page, next to Register. The password is public on purpose. |
 
-`appsettings.json` holds both settings with empty values, so the names are documented and nothing secret is committed.
+`appsettings.json` holds the connection string and the maps key with empty values, so the names are documented and nothing secret is committed. `appsettings.Production.json` is only read on a server, and holds nothing secret.
 
 ## Database
 
@@ -154,7 +159,7 @@ Use the `https` profile. The sign-in cookie is only sent over HTTPS, so signing 
 
 Deleting a kudos deletes its likes with it. A user who has given or received kudos cannot be deleted while those kudos exist.
 
-There are three migrations. `InitialCreate` makes the tables and the ten company values. `seedDB` adds twelve sample kudos and ten likes. `RemoveStaffTable` drops a `Staffs` table that was left from before ASP.NET Core Identity was added. The app does not apply migrations when it starts, so after changing a model, add a migration and apply it:
+There are four migrations. `InitialCreate` makes the tables and the ten company values. `AddUsersForSeedData` adds the ten sample users that the next one needs; it is dated just before it so it runs first, and on a database that already has those users it does nothing. `seedDB` adds twelve sample kudos and ten likes. `RemoveStaffTable` drops a `Staffs` table that was left from before ASP.NET Core Identity was added. On a developer's machine the app does not apply migrations when it starts, so after changing a model, add a migration and apply it:
 
 ```powershell
 dotnet ef migrations add <Name> --project "Kudos Wall/Kudos Wall.csproj"
@@ -169,7 +174,7 @@ dotnet ef database update --project "Kudos Wall/Kudos Wall.csproj"
 | `KudosWall.IntegrationTests` | Integration, 6 tests | NUnit, FluentAssertions | `KudosRepository` against SQL Server: list, filter, search, create, edit as the owner, and edit refused for anyone else. | The development database, with its sample kudos and users. |
 | `KudosWall.SystemTests` | System, 4 tests | NUnit, Selenium WebDriver, Chrome | The app end to end in a real browser: start it, log in, give a kudos and see it on the wall, and Access Denied on someone else's kudos. | Chrome, the database, and a registered account. |
 
-The unit tests, as the pipeline runs them:
+The unit tests, as GitHub Actions runs them:
 
 ```powershell
 dotnet test KudosWall.Tests/KudosWall.Tests.csproj --filter "FullyQualifiedName!~HomePageTest"
@@ -179,7 +184,9 @@ The system tests start the app themselves on `https://localhost:7066`, so stop a
 
 ## Pipeline
 
-`azure-pipelines.yml` runs on every push to `develop`, on a self-hosted agent. It has three stages:
+`.github/workflows/build-and-test.yml` runs on every push to `main`, on every pull request into `main` (so `develop` is checked before it is merged), and when started by hand from the Actions tab. GitHub runs it for free on a public repository. It builds the solution in Release on .NET 10 and runs the unit tests without `HomePageTest`.
+
+`azure-pipelines.yml` is the pipeline the app used on Azure DevOps, kept as a record; GitHub does not run it. It ran on every push to `develop`, on a self-hosted agent, in three stages:
 
 | Stage | What it does |
 |---|---|
@@ -189,6 +196,14 @@ The system tests start the app themselves on `https://localhost:7066`, so stop a
 
 The integration and system tests are not part of the pipeline, because they need a database and a browser.
 
+## Live demo hosting
+
+The live demo runs on MonsterASP.NET's free plan: a website on a free `runasp.net` address and a SQL Server database, both in its EU data centre.
+
+- Git deploy in its Control Panel builds `Kudos Wall/Kudos Wall.csproj` from the `main` branch of this repository and publishes it.
+- Two environment variables are set on the website: `ConnectionStrings__KudosDb`, the database's local connection string, and `GoogleMaps__ApiKey`.
+- On its first start the app builds the database, the sample kudos and the demo account by itself, using the settings in `appsettings.Production.json`.
+
 ## Sign-in and security
 
 - Every page needs a signed-in user except Log in and Register. This is a fallback authorization policy, so a new page is protected without anyone remembering to add it.
@@ -196,15 +211,16 @@ The integration and system tests are not part of the pipeline, because they need
 - The sign-in cookie lasts 8 hours, is renewed while you are active, is only sent over HTTPS and cannot be read by scripts.
 - The connection string and the maps key are kept in user secrets or app settings, never in the repository.
 - Only the person who gave a kudos can edit it, and the query that loads it for editing checks that.
+- On the live demo, visitors can use the shared demo account or register their own. If someone changes the demo password or deletes the demo account, the app puts it back the next time it starts.
 - A search term may only hold letters, numbers, spaces and hyphens, and every query goes through Entity Framework Core, which sends values as parameters.
 
 ## Known limitations
 
-- **A new database stops at the first migration.** `seedDB` adds sample kudos that point at user ids from the original development database. On a database without those users it fails on a foreign key, which is why step 3 of [Run locally](#run-locally) applies `InitialCreate` only. The wall then starts empty, and the database keeps an empty, unused `Staffs` table, because the migration that drops it comes after `seedDB`.
-- **.NET 7 is out of support.** Microsoft's support for it ended in May 2024. Moving to a supported version is the next step.
 - **Images come from other websites.** The logos and the default avatar are linked, not stored in the repository, and a user's avatar is whatever address they typed when they registered. An image disappears if the site that hosts it removes it.
 - **The message box and the database disagree.** The box accepts 150 characters and the database column holds 100, so a message longer than 100 characters is not saved.
-- **Anyone who can reach the site can register.** There is no email confirmation and no limit to a company's email addresses.
+- **Anyone who can reach the site can register,** the live demo included. There is no email confirmation and no limit to a company's email addresses.
+- **The live demo's account is shared.** Anyone can add kudos as Demo Visitor, so the live wall may hold visitors' messages. Anyone signed in as Demo Visitor can also change its password or delete it from the account pages; it stays broken for others until the app next starts, which on the free plan is after 3 hours without visitors.
+- **Deleting is only checked on the page.** The wall shows the Delete button only on kudos you gave, but `DeleteSingleKudos` itself does not check who gave the kudos.
 - **Account lockout is not switched on.** `Program.cs` sets five failed attempts, but the Log in page signs in with `lockoutOnFailure: false`, so the limit never applies.
 - **The integration tests and `HomePageTest` read `appsettings.json`,** not user secrets. The connection string there is now empty, so they need it added locally, and not committed, before they run.
 - **The system tests sign in with an account named in the test code,** which has to be registered in the database first.
