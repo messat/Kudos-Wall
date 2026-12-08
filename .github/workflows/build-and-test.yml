@@ -1,0 +1,34 @@
+# Builds the solution and runs the unit tests when main changes, on every
+# pull request into main (so develop is checked before it is merged), and
+# when started by hand from the Actions tab.
+name: Build and test
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build-and-test:
+    runs-on: windows-latest
+
+    steps:
+      - name: Check out the code
+        uses: actions/checkout@v7
+
+      - name: Install .NET 10
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+
+      - name: Restore packages
+        run: dotnet restore "Kudos Wall.sln"
+
+      - name: Build
+        run: dotnet build "Kudos Wall.sln" --configuration Release --no-restore
+
+      # HomePageTest needs a real database, so it is left out here.
+      - name: Run unit tests
+        run: dotnet test KudosWall.Tests/KudosWall.Tests.csproj --configuration Release --no-build --filter "FullyQualifiedName!~HomePageTest"
