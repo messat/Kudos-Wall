@@ -4,6 +4,8 @@ A web app where colleagues thank each other in public. A kudos is a short messag
 
 Built by Muhammad Essat during a software developer apprenticeship at Blacklight Software, as a Blazor Server app on .NET 10 with SQL Server and ASP.NET Core Identity.
 
+**Live demo:** https://kudos-wall.runasp.net/
+
 ![The Kudos Wall, with filters above a grid of kudos cards](docs/screenshots/kudos-wall.png)
 
 The names in the screenshots are made up, apart from the author's.
