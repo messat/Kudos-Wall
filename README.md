@@ -77,6 +77,7 @@ The wall with two filters on: kudos from one person to another.
 Kudos Wall.sln
 .github/workflows/             GitHub Actions: build and unit tests
 azure-pipelines.yml            The original Azure DevOps pipeline, kept as a record
+infra/                         Bicep template for the original Azure UAT environment, kept as a record
 Kudos Wall/                    The web app
   Areas/Identity/Pages/        Log in, Register and Log out (Razor Pages)
   Data/                        AppKudosDbContext, and the start-up jobs for the live demo
